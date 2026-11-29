@@ -70,15 +70,23 @@ collections:
       name: spenden
       widget: object
       fields:
+      - label: Spendenbereich anzeigen
+        name: anzeigen
+        widget: boolean
+        default: true
+        hint: Ausgeschaltet bleibt die Bankverbindung im CMS gespeichert, der Abschnitt „Spenden“ ist auf der Website aber unsichtbar.
       - label: Kontoinhaber
         name: kontoinhaber
         widget: string
+        required: false
       - label: IBAN
         name: iban
         widget: string
+        required: false
       - label: Verwendungszweck
         name: verwendungszweck
         widget: string
+        required: false
       - label: Hinweis (rot, optional)
         name: hinweis
         widget: string

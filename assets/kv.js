@@ -179,11 +179,18 @@
         html += md(data.rathaus);
         setHtml('intro-container', html);
         var sp = data.spenden || {};
-        setHtml('spenden-container',
-          '<p><b>Kontoinhaber:</b> ' + esc(sp.kontoinhaber) + '</p>' +
-          '<p><b>IBAN:</b> ' + esc(sp.iban) + '</p>' +
-          '<p><b>Verwendungszweck:</b> ' + esc(sp.verwendungszweck) + '</p>' +
-          (sp.hinweis ? '<p class="placeholder">' + esc(sp.hinweis) + '</p>' : ''));
+        var spSection = el('spenden-section');
+        if (sp.anzeigen === false) {
+          if (spSection) { spSection.hidden = true; spSection.style.display = 'none'; }
+          setHtml('spenden-container', '');
+        } else {
+          if (spSection) { spSection.hidden = false; spSection.style.display = ''; }
+          setHtml('spenden-container',
+            '<p><b>Kontoinhaber:</b> ' + esc(sp.kontoinhaber) + '</p>' +
+            '<p><b>IBAN:</b> ' + esc(sp.iban) + '</p>' +
+            '<p><b>Verwendungszweck:</b> ' + esc(sp.verwendungszweck) + '</p>' +
+            (sp.hinweis ? '<p class="placeholder">' + esc(sp.hinweis) + '</p>' : ''));
+        }
       }).catch(function (e) { showError('intro-container', e); });
     },
 
