@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 55 55">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" width="55" height="55"/>
+    </clipPath>
+  </defs>
+  <g id="Gruppe_185" data-name="Gruppe 185">
+    <g id="Gruppe_184" data-name="Gruppe 184">
+      <g class="cls-3">
+        <path class="cls-2" d="m27.5,0C12.31,0,0,12.31,0,27.5s12.31,27.5,27.5,27.5,27.5-12.31,27.5-27.5S42.69,0,27.5,0Zm15.88,15.42h0s-5.62,26.51-5.62,26.51c-.42,1.87-1.53,2.34-3.1,1.46l-8.56-6.31-4.13,3.98c-.46.46-.84.84-1.72.84l.62-8.72,15.87-14.34c.69-.61-.15-.96-1.07-.34l-19.62,12.36-8.45-2.64c-1.84-.57-1.87-1.84.38-2.72l33.04-12.73c1.53-.57,2.87.34,2.37,2.68Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

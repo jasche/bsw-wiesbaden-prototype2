@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="55" height="55" viewBox="0 0 55 55">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rechteck_60" data-name="Rechteck 60" width="55" height="55" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Gruppe_185" data-name="Gruppe 185" transform="translate(0 0)">
+    <path id="Pfad_52" data-name="Pfad 52" d="M21.408,29.642l8.557-4.94-8.557-4.941Z" transform="translate(2.933 2.798)" fill="#fff"/>
+    <g id="Gruppe_184" data-name="Gruppe 184" transform="translate(0 0)">
+      <g id="Gruppe_183" data-name="Gruppe 183" clip-path="url(#clip-path)">
+        <path id="Pfad_53" data-name="Pfad 53" d="M27.5,0A27.5,27.5,0,1,0,55,27.5,27.5,27.5,0,0,0,27.5,0M45.067,36.326a4.594,4.594,0,0,1-3.242,3.242c-2.859.766-14.326.766-14.326.766s-11.466,0-14.326-.766a4.594,4.594,0,0,1-3.242-3.242c-.766-2.86-.766-8.826-.766-8.826s0-5.965.766-8.825a4.594,4.594,0,0,1,3.242-3.242c2.86-.766,14.326-.766,14.326-.766s11.467,0,14.326.766a4.594,4.594,0,0,1,3.242,3.242c.766,2.86.766,8.825.766,8.825s0,5.966-.766,8.826" transform="translate(0 0)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>
