@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Agenda-Setting in den Mainstream-Medien: Journalismus oder Propaganda?",
+      "link": "https://www.nachdenkseiten.de/?p=159585",
+      "datum": "30. November 2026",
+      "iso": "2026-11-30T08:00:09+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=159581",
+      "datum": "30. November 2026",
+      "iso": "2026-11-30T07:39:25+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Leserbriefe zu „Wadephul: Frieden in Europa nicht „mit“, sondern nur „gegen“ Russland – das ist die Weichenstellung für Krieg“",
       "link": "https://www.nachdenkseiten.de/?p=159469",
       "datum": "29. November 2026",
@@ -56,20 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=159447",
       "datum": "28. November 2026",
       "iso": "2026-11-28T11:00:17+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Demokratie braucht Vertrauen",
-      "link": "https://www.nachdenkseiten.de/?p=159494",
-      "datum": "28. November 2026",
-      "iso": "2026-11-28T10:00:50+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Videohinweise am Samstag",
-      "link": "https://www.nachdenkseiten.de/?p=159548",
-      "datum": "28. November 2026",
-      "iso": "2026-11-28T08:00:16+00:00",
       "autor": "Redaktion"
     }
   ]
