@@ -271,13 +271,16 @@
         var list = (feed && feed.eintraege) || [];
         if (!list.length) return;
         setHtml('kv-feed',
-          '<h2>Lesetipps: ' + esc(feed.quelle || 'NachDenkSeiten') + '</h2>' +
+          '<h2>Externe Beiträge: ' + esc(feed.quelle || 'NachDenkSeiten') + '</h2>' +
+          '<div class="kv-feed-hinweis" role="note"><b>Hinweis: Fremde Inhalte.</b> Die folgenden Artikel stammen von ' +
+          '<a href="' + esc(safeUrl(feed.quelle_url)) + '" target="_blank" rel="noopener">nachdenkseiten.de</a>, nicht vom BSW Kreisverband Wiesbaden. ' +
+          'Wir haben sie weder verfasst noch geprüft; die Anzeige wird automatisch aktualisiert. ' +
+          'Sie ist keine Empfehlung und keine Zustimmung und gibt nicht die Position des Kreisverbands, des Kreisvorstands oder seines Vorsitzenden wieder.</div>' +
           '<ul class="kv-feed-list">' + list.map(function (f) {
             return '<li><span class="news-date">' + esc(f.datum) + (f.autor ? ' · ' + esc(f.autor) : '') + '</span>' +
               '<a href="' + esc(safeUrl(f.link)) + '" target="_blank" rel="noopener">' + esc(f.titel) + '</a></li>';
           }).join('') + '</ul>' +
-          '<p class="kv-feed-note">Externe Beiträge von <a href="' + esc(safeUrl(feed.quelle_url)) + '" target="_blank" rel="noopener">nachdenkseiten.de</a>. ' +
-          'Für die Inhalte ist der jeweilige Anbieter verantwortlich; sie geben nicht zwingend die Position des BSW wieder.</p>');
+          '<p class="kv-feed-note">Für die Inhalte ist allein der jeweilige Anbieter verantwortlich. Die Links öffnen eine externe Seite.</p>');
       }).catch(function (e) { console.warn('Feed nicht geladen', e); });
     },
 
@@ -430,6 +433,7 @@
     '.kv-feed-list .news-date{margin-bottom:.2em}' +
     '.kv-feed-list a{color:#661d4d;font-weight:600;text-decoration:none}.kv-feed-list a:hover{text-decoration:underline}' +
     '.kv-feed-note{font-size:.85em;color:#777}' +
+    '.kv-feed-hinweis{background:#f3f3f3;border:1px solid #d5d5d5;border-left:5px solid #666;padding:.8em 1em;margin:0 0 1em 0;font-size:.95em;color:#333;line-height:1.5}' +
     '@media (max-width:600px){.kv-thumb{width:100%;flex-basis:auto;height:220px;margin:0 0 15px 0}}';
 
   // Favicon (BSW-"B" wie beim Landesverband Hessen), Dateien liegen lokal in /assets/icons/
@@ -452,6 +456,10 @@
     st.textContent = STYLE;
     document.head.appendChild(st);
     buildMenu(page === 'start' ? 'kreisverband' : page);
+    // Fußbereich: Impressum-Link führt auf die eigene Seite des Kreisverbands
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="https://he.bsw-vg.de/impressum/"]'), function (a) {
+      a.setAttribute('href', '/Impressum/');
+    });
     if (RENDER[page]) RENDER[page]();
   }
 
