@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Ein bisschen Frieden, ein bisschen Kriege für die Erde – Das Hohelied der Selbstverzwergung",
+      "link": "https://www.nachdenkseiten.de/?p=159653",
+      "datum": "4. Dezember 2026",
+      "iso": "2026-12-04T08:00:57+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=159763",
+      "datum": "4. Dezember 2026",
+      "iso": "2026-12-04T07:26:56+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "In Europa könnte Frieden herrschen – Aber die „Koalition der Willigen“ ist unbelehrbar",
       "link": "https://www.nachdenkseiten.de/?p=159658",
       "datum": "3. Dezember 2026",
@@ -57,20 +71,6 @@
       "datum": "2. Dezember 2026",
       "iso": "2026-12-02T14:00:35+00:00",
       "autor": "Redaktion"
-    },
-    {
-      "titel": "Arbeitsteilung in der NATO",
-      "link": "https://www.nachdenkseiten.de/?p=159691",
-      "datum": "2. Dezember 2026",
-      "iso": "2026-12-02T12:00:30+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Drohende Ausweisung eines „junge Welt“-Redakteurs: Deutsche Leitmedien berichten bisher nicht",
-      "link": "https://www.nachdenkseiten.de/?p=159687",
-      "datum": "2. Dezember 2026",
-      "iso": "2026-12-02T11:00:14+00:00",
-      "autor": "Maike Gosch"
     }
   ]
 }
