@@ -274,8 +274,8 @@
           '<h2>Externe Beiträge: ' + esc(feed.quelle || 'NachDenkSeiten') + '</h2>' +
           '<div class="kv-feed-hinweis" role="note"><b>Hinweis: Fremde Inhalte.</b> Die folgenden Artikel stammen von ' +
           '<a href="' + esc(safeUrl(feed.quelle_url)) + '" target="_blank" rel="noopener">nachdenkseiten.de</a>, nicht vom BSW Kreisverband Wiesbaden. ' +
-          'Wir haben sie weder verfasst noch geprüft; die Anzeige wird automatisch aktualisiert. ' +
-          'Sie ist keine Empfehlung und keine Zustimmung und gibt nicht die Position des Kreisverbands, des Kreisvorstands oder seines Vorsitzenden wieder.</div>' +
+          'Wir haben sie weder verfasst noch geprüft; die Anzeige wird automatisch aktualisiert.' +
+          '</div>' +
           '<ul class="kv-feed-list">' + list.map(function (f) {
             return '<li><span class="news-date">' + esc(f.datum) + (f.autor ? ' · ' + esc(f.autor) : '') + '</span>' +
               '<a href="' + esc(safeUrl(f.link)) + '" target="_blank" rel="noopener">' + esc(f.titel) + '</a></li>';
@@ -427,7 +427,7 @@
     '.kv-pm-key{background:#faf6f8;border-left:4px solid #661d4d;padding:.8em 1em .2em;margin:1em 0}' +
     '.kv-pm-key ul{margin:0 0 .6em 1.2em;list-style:disc}' +
     '#kv-presse-kontakt{margin-top:2.5em}' +
-    '#kv-feed{margin-top:3em;padding-top:1.5em;border-top:1px solid #eee}' +
+    '#kv-feed{margin-top:2em;padding-top:1em;border-top:1px solid #eee}#kv-feed h2{margin-top:1em}' +
     '.kv-text ul.kv-feed-list{list-style:none;margin:0 0 1em 0;padding:0}' +
     '.kv-feed-list li{padding:.7em 0;border-bottom:1px solid #f0f0f0}' +
     '.kv-feed-list .news-date{margin-bottom:.2em}' +
