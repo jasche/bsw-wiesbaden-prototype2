@@ -1,7 +1,7 @@
 {
   "startseite": {
     "titel": "Frieden beginnt vor Ort. Auch in Wiesbaden.",
-    "text": "Wir sind das BSW – Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft – in der hessischen Landeshauptstadt. Wir stehen für Diplomatie statt Aufrüstung, für bezahlbares Wohnen und für eine Stadt, die zuerst für ihre Bürgerinnen und Bürger da ist.\n[Mitreden](/Mitreden/) · [Termine](/Termine/) · [Förderer werden](https://he.bsw-vg.de/spenden/)"
+    "text": "Wir sind das BSW – Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft – in der hessischen Landeshauptstadt. Wir stehen für Diplomatie statt Aufrüstung, für bezahlbares Wohnen und für eine Stadt, die zuerst für ihre Bürgerinnen und Bürger da ist.\n[Mitreden](/Mitreden/) · [Termine](/Termine/) · [Förderer werden](/Kreisverband_Wiesbaden/#spenden-section)"
   },
   "ueberschrift": "Willkommen beim BSW Wiesbaden",
   "einleitung": "In kaum einer deutschen Stadt ist die Frage von Krieg und Frieden so nah wie in Wiesbaden. In der Lucius-D.-Clay-Kaserne in Erbenheim sitzt das Hauptquartier der US-Armee für Europa und Afrika; von hier aus wird ein großer Teil der militärischen Unterstützung für die Ukraine koordiniert. Eine Stadt, die so tief in diesen Krieg eingebunden ist, braucht eine Stimme für Verhandlungen, Abrüstung und Entspannung. Diese Stimme wollen wir sein.\nGleichzeitig erleben die Menschen in Wiesbaden jeden Tag, wohin falsche Prioritäten führen: Der Verteidigungsetat des Bundes ist binnen zwei Jahren von 52 auf 108 Milliarden Euro gestiegen, während Mieten steigen, Kliniken um ihre Existenz kämpfen und die Stadt neue Schulden machen muss, um Schulen und Straßen instand zu halten. Das wollen wir umdrehen.",
@@ -21,9 +21,10 @@
   ],
   "rathaus": "### Unsere Stimme im Rathaus\nSeit der Kommunalwahl im März 2026 ist das BSW in der Wiesbadener Stadtverordnetenversammlung vertreten und arbeitet in der Fraktion FREIE WÄHLER/BSW/BIG mit. Unser Kreisvorsitzender Eugen Appelhans gehört dem ehrenamtlichen Magistrat an. [Zur Fraktion](/Fraktion/)",
   "spenden": {
-    "anzeigen": true,
+    "anzeigen": false,
     "kontoinhaber": "Kreisverband BSW Wiesbaden",
-    "iban": "DE08 5105 0015 0129 1107 14 (bei Giro Business 2024)",
-    "verwendungszweck": "Spende, Vor- und Nachname, Anschrift, E-Mail-Adresse"
+    "iban": "DE08 5105 0015 0129 1107 14",
+    "verwendungszweck": "Spende KV Wiesbaden, Vor- und Nachname, Anschrift",
+    "text": "Das BSW Wiesbaden finanziert seine Arbeit vor Ort aus Mitgliedsbeiträgen und Spenden. Spenden an den Kreisverband gehen auf das unten genannte Konto des Kreisverbands.\n\nBitte geben Sie im Verwendungszweck Ihren Namen und Ihre Anschrift an. Wir brauchen diese Angaben, um Ihre Spende zuzuordnen und Ihnen eine Zuwendungsbestätigung auszustellen. Spenden an politische Parteien sind unter bestimmten Voraussetzungen steuerlich begünstigt (§ 34g EStG).\n\nAls Partei dürfen wir Spenden nur nach den Regeln des § 25 Parteiengesetz annehmen. Anonyme Spenden über 500 Euro, Spenden von Unternehmen mit mehr als 25 Prozent öffentlicher Beteiligung, von Fraktionen und von gemeinnützigen Organisationen sowie Spenden gegen eine Gegenleistung dürfen wir nicht annehmen. Spenden und Beiträge, die im Jahr zusammen 10.000 Euro übersteigen, werden mit Namen und Anschrift im Rechenschaftsbericht der Partei veröffentlicht. Ihre Daten verarbeiten wir nach unserer Datenschutzerklärung."
   }
 }

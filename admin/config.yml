@@ -12,7 +12,6 @@ backend:
     uploadMedia: 'Redaktion: Datei „{{path}}“ hochgeladen'
 site_url: https://www.bsw-wiesbaden-kv.de
 display_url: https://www.bsw-wiesbaden-kv.de
-logo_url: https://he.bsw-vg.de/wp-content/uploads/2025/12/bsw-he-logo.svg
 media_folder: uploads
 public_folder: /uploads
 collections:
@@ -75,6 +74,11 @@ collections:
         widget: boolean
         default: true
         hint: Ausgeschaltet bleibt die Bankverbindung im CMS gespeichert, der Abschnitt „Spenden“ ist auf der Website aber unsichtbar.
+      - label: Einleitungstext (über den Kontodaten)
+        name: text
+        widget: text
+        required: false
+        hint: Kurzer Text zum Spenden. Absätze durch Leerzeile trennen.
       - label: Kontoinhaber
         name: kontoinhaber
         widget: string
@@ -87,7 +91,7 @@ collections:
         name: verwendungszweck
         widget: string
         required: false
-      - label: Hinweis (rot, optional)
+      - label: Hinweis unter den Kontodaten (optional)
         name: hinweis
         widget: string
         required: false

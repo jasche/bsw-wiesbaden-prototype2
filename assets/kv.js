@@ -186,10 +186,12 @@
         } else {
           if (spSection) { spSection.hidden = false; spSection.style.display = ''; }
           setHtml('spenden-container',
+            md(sp.text) +
             '<p><b>Kontoinhaber:</b> ' + esc(sp.kontoinhaber) + '</p>' +
             '<p><b>IBAN:</b> ' + esc(sp.iban) + '</p>' +
             '<p><b>Verwendungszweck:</b> ' + esc(sp.verwendungszweck) + '</p>' +
-            (sp.hinweis ? '<p class="placeholder">' + esc(sp.hinweis) + '</p>' : ''));
+            (sp.hinweis ? '<p class="kv-feed-note">' + esc(sp.hinweis) + '</p>' : ''));
+          if (location.hash === '#spenden-section' && spSection) spSection.scrollIntoView();
         }
       }).catch(function (e) { showError('intro-container', e); });
     },
@@ -460,7 +462,23 @@
     Array.prototype.forEach.call(document.querySelectorAll('a[href="https://he.bsw-vg.de/impressum/"]'), function (a) {
       a.setAttribute('href', '/Impressum/');
     });
+    spendenLinks();
     if (RENDER[page]) RENDER[page]();
+  }
+
+  // Ist der Spendenbereich ausgeschaltet, werden alle Links darauf ausgeblendet
+  function spendenLinks() {
+    load('/Kreisverband_Wiesbaden/kreisverband.json').then(function (d) {
+      if (!d || !d.spenden || d.spenden.anzeigen !== false) return;
+      function hide() {
+        Array.prototype.forEach.call(document.querySelectorAll('a[href*="spenden-section"]'), function (a) {
+          var li = a.closest('li');
+          (li || a).style.display = 'none';
+        });
+      }
+      hide();
+      window.addEventListener('load', function () { hide(); setTimeout(hide, 1500); });
+    }).catch(function () {});
   }
 
   // ---------------------------------------------------------------------------
