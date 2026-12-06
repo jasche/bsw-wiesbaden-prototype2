@@ -211,7 +211,32 @@
       return load('fraktion.json').then(function (data) {
         header(data);
         var list = items(data);
-        setHtml('fraktion-container', (list.length ? personCards(list) : '') + md(data.arbeit));
+        var antr = (Array.isArray(data.antraege) ? data.antraege : []).map(function (d) {
+          var meta = [d.type, d.size].filter(Boolean).map(esc).join(' • ');
+          return '<div class="download-item">' + downloadThumb(d) + '<div class="download-info">' +
+            '<div class="download-title">' + esc(d.title) + '</div>' +
+            '<div class="download-desc">' + esc(d.description) + '</div>' +
+            (meta ? '<div class="download-meta">' + meta + '</div>' : '') + '</div>' +
+            '<div class="download-action"><a href="' + esc(safeUrl(d.file)) + '" target="_blank" class="btn-download" download>Herunterladen</a></div></div>';
+        }).join('');
+        if (antr && !document.getElementById('kv-antraege-style')) {
+          var st = document.createElement('style');
+          st.id = 'kv-antraege-style';
+          st.textContent = '.download-list{margin-top:20px;display:flex;flex-direction:column;gap:15px}' +
+            '.download-item{display:flex;justify-content:space-between;align-items:center;padding:20px;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px;transition:box-shadow .2s ease}' +
+            '.download-item:hover{box-shadow:0 4px 8px rgba(0,0,0,.05)}' +
+            '.download-info{flex:1;padding-right:20px}' +
+            '.download-title{font-size:1.1em;font-weight:bold;color:#333;margin-bottom:5px}' +
+            '.download-desc{font-size:.9em;color:#666;margin-bottom:10px}' +
+            '.download-meta{font-size:.8em;color:#999;text-transform:uppercase;font-weight:bold}' +
+            '.btn-download{display:inline-block;background-color:#661d4d;color:#fff!important;padding:10px 20px;text-decoration:none!important;border-radius:4px;font-weight:bold;white-space:nowrap;transition:background-color .2s}' +
+            '.btn-download:hover{background-color:#4a1437}' +
+            '@media (max-width:600px){.download-item{flex-direction:column;align-items:flex-start}.download-info{margin-bottom:15px;padding-right:0}}';
+          document.head.appendChild(st);
+        }
+        setHtml('fraktion-container', (list.length ? personCards(list) : '') + md(data.arbeit) +
+          (antr ? md('### ' + (data.antraege_titel || 'Unsere Anträge')) + '<div class="download-list">' + antr + '</div>' : '') +
+          md(data.kontakt));
       }).catch(function (e) { showError('fraktion-container', e); });
     },
 
