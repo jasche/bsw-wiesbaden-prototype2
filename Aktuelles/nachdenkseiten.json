@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Endet die deutsch-französische Freundschaft?",
+      "link": "https://www.nachdenkseiten.de/?p=159840",
+      "datum": "7. Dezember 2026",
+      "iso": "2026-12-07T08:00:17+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=159836",
+      "datum": "7. Dezember 2026",
+      "iso": "2026-12-07T07:38:37+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Jeffrey Sachs: gemeinsame Sicherheit – wie geht das?",
       "link": "https://www.nachdenkseiten.de/?p=159677",
       "datum": "6. Dezember 2026",
@@ -56,20 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=159704",
       "datum": "5. Dezember 2026",
       "iso": "2026-12-05T09:00:54+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Videohinweise am Samstag",
-      "link": "https://www.nachdenkseiten.de/?p=159808",
-      "datum": "5. Dezember 2026",
-      "iso": "2026-12-05T08:00:00+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Termine und Veranstaltungen der Gesprächskreise",
-      "link": "https://www.nachdenkseiten.de/?p=159819",
-      "datum": "5. Dezember 2026",
-      "iso": "2026-12-05T07:00:02+00:00",
       "autor": "Redaktion"
     }
   ]
