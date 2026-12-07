@@ -330,11 +330,49 @@
       return load('social_media.json').then(function (data) {
         header(data);
         var list = items(data).filter(function (s) { return s.url && s.url !== '#'; });
-        setHtml('social-container', '<div class="social-grid">' + list.map(function (s) {
-          return '<a class="social-card" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">' +
-            '<div class="social-platform">' + esc(s.platform) + '</div>' +
+        var kanaele = list.map(function (s) {
+          return '<a class="social-card" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener" title="' + esc(s.platform) + ' (öffnet eine externe Seite)">' +
+            '<div class="social-platform">' + esc(s.platform) + ' <span aria-hidden="true">↗</span></div>' +
             '<div class="social-desc">' + esc(s.description) + '</div></a>';
-        }).join('') + '</div>' + md(data.netiquette));
+        }).join('');
+        var videos = (Array.isArray(data.videos) ? data.videos : []).map(function (v) {
+          var bild = v.vorschau ? '<img src="' + esc(safeUrl(v.vorschau)) + '" alt="' + esc(v.alt || '') + '" loading="lazy">' : '';
+          return '<div class="kv-video">' +
+            '<a class="kv-vthumb" href="' + esc(safeUrl(v.url)) + '" target="_blank" rel="noopener" aria-label="' + esc('Video ansehen: ' + v.title + ' (öffnet eine externe Seite)') + '">' + bild + '</a>' +
+            '<div class="kv-video-info"><div class="kv-video-title">' + esc(v.title) + '</div>' +
+            '<div class="kv-video-desc">' + esc(v.description) + '</div>' +
+            '<div class="kv-video-meta">' + esc(v.meta || '') + '</div></div>' +
+            '<div class="kv-video-action"><a class="kv-video-btn" href="' + esc(safeUrl(v.url)) + '" target="_blank" rel="noopener">Video ansehen <span aria-hidden="true">↗</span></a></div></div>';
+        }).join('');
+        if (!document.getElementById('kv-social-style')) {
+          var st = document.createElement('style');
+          st.id = 'kv-social-style';
+          st.textContent = '.social-card{justify-content:flex-start!important}.social-desc{overflow-wrap:anywhere}' +
+            '.kv-videos{display:flex;flex-direction:column;gap:15px;margin-top:20px}' +
+            '.kv-video{display:flex;align-items:center;gap:20px;padding:20px;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px;transition:box-shadow .2s ease}' +
+            '.kv-video:hover{box-shadow:0 4px 8px rgba(0,0,0,.05)}' +
+            '.kv-vthumb{position:relative;flex:0 0 200px;width:200px;aspect-ratio:16/9;display:block;overflow:hidden;border-radius:4px;background:#f3eef1;border:1px solid #e5dbe1;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}' +
+            '.kv-vthumb:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}' +
+            '.kv-vthumb img{width:100%;height:100%;object-fit:cover;display:block}' +
+            '.kv-vthumb:after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;' +
+            'background:rgba(102,29,77,.85) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27white%27 d=%27M8 5v14l11-7z%27/%3E%3C/svg%3E") center/22px no-repeat}' +
+            '.kv-video-info{flex:1}' +
+            '.kv-video-title{font-size:1.1em;font-weight:bold;color:#333;margin-bottom:5px}' +
+            '.kv-video-desc{font-size:.9em;color:#666;margin-bottom:10px;line-height:1.45}' +
+            '.kv-video-meta{font-size:.8em;color:#999;text-transform:uppercase;font-weight:bold}' +
+            '.kv-video-btn{display:inline-block;background-color:#661d4d;color:#fff!important;padding:10px 20px;text-decoration:none!important;border-radius:4px;font-weight:bold;white-space:nowrap;transition:background-color .2s}' +
+            '.kv-video-btn:hover{background-color:#4a1437}' +
+            '@media (max-width:700px){.kv-video{flex-direction:column;align-items:flex-start}.kv-vthumb{flex-basis:auto;width:100%}}';
+          document.head.appendChild(st);
+        }
+        var h3 = 'style="color:#661d4d;margin:1.5em 0 .5em;"';
+        setHtml('social-container',
+          '<h3 ' + h3 + '>' + esc(data.kanaele_titel || 'Unsere Kanäle') + '</h3>' +
+          '<div class="social-grid">' + kanaele + '</div>' +
+          (videos ? '<h3 ' + h3 + '>' + esc(data.videos_titel || 'Videos') + '</h3>' +
+            (data.hinweis_extern ? '<div class="kv-feed-hinweis" role="note">' + md(data.hinweis_extern) + '</div>' : '') +
+            '<div class="kv-videos">' + videos + '</div>' : '') +
+          '<div style="margin-top:2em;">' + md(data.netiquette) + '</div>');
       }).catch(function (e) { showError('social-container', e); });
     },
 
