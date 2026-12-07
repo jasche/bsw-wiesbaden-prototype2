@@ -1,7 +1,13 @@
 {
   "ueberschrift": "Folgen Sie uns",
-  "einleitung": "Aktuelles aus dem Rathaus, Termine und Positionen gibt es auch auf unseren Kanälen. Bis die Kanäle des Kreisverbands starten, finden Sie hier den Landesverband Hessen.",
+  "einleitung": "Aktuelles aus dem Rathaus, Termine und Positionen gibt es auch auf unseren Kanälen. Unser eigener Kanal ist TikTok (@bsw.wiesbaden). Ergänzend verweisen wir auf die Kanäle des BSW-Landesverbands Hessen (Facebook, Instagram) und der Bundespartei (YouTube).",
+  "kanaele_titel": "Unsere Kanäle",
   "eintraege": [
+    {
+      "platform": "TikTok",
+      "url": "https://www.tiktok.com/@bsw.wiesbaden",
+      "description": "Der Kanal des Kreisverbands Wiesbaden: tiktok.com/@bsw.wiesbaden"
+    },
     {
       "platform": "Facebook",
       "url": "https://www.facebook.com/bsw.hessen",
@@ -15,7 +21,27 @@
     {
       "platform": "YouTube",
       "url": "https://www.youtube.com/@BuendnisSahraWagenknecht",
-      "description": "Reden, Interviews und Videos."
+      "description": "Die Bundespartei auf YouTube: Reden, Interviews und Videos."
+    }
+  ],
+  "videos_titel": "Videos",
+  "hinweis_extern": "**Hinweis zu externen Links:** Die Kanäle und Videos auf dieser Seite gehören Dritten (Facebook und Instagram: Meta, YouTube: Google, TikTok: TikTok). Sie sind mit ↗ gekennzeichnet und öffnen sich in einem neuen Fenster. Erst mit Ihrem Klick verlassen Sie unsere Seite, und es werden Daten an den jeweiligen Anbieter übermittelt. Dafür gelten dessen Datenschutzbestimmungen, auf die wir keinen Einfluss haben. Auf dieser Seite selbst laden wir keine Inhalte dieser Anbieter nach; die Vorschaubilder liegen auf unserem eigenen Server.\nFür die verlinkten Inhalte sind die jeweiligen Anbieter und Urheber verantwortlich. Sie geben nicht in jedem Fall die aktuelle Position des BSW wieder. Mehr dazu in unserer [Datenschutzerklärung](/Datenschutz/).",
+  "videos": [
+    {
+      "title": "Wir sind nicht Berlin / Мы — не Берлин",
+      "description": "Ein Friedenslied von DobermannCloe: Regierungen sprechen nicht automatisch für jeden einzelnen Menschen eines Landes – verbinden statt spalten. Die dargestellte Figur und das Vorschaubild sind KI-generiert.",
+      "url": "https://www.youtube.com/watch?v=KSi1HGCpGNk",
+      "vorschau": "/Social_Media/social-video-avatar-song.jpg",
+      "alt": "KI-generiertes Bild einer Pianistin vor einem Orchester mit deutscher und russischer Flagge",
+      "meta": "YouTube · DobermannCloe · 6. September 2026"
+    },
+    {
+      "title": "Interview zur Kommunalwahl mit Veit Wilhelmy (Unabhängige Liste)",
+      "description": "Interview aus der Reihe „Interview zur Kommunalwahl“ des Wiesbadener Kurier vom 25. Februar 2021, veröffentlicht auf dem YouTube-Kanal des Wiesbadener Kurier. Damals kandidierte Veit Wilhelmy noch für die Unabhängige Liste, da es das BSW noch nicht gab.",
+      "url": "https://www.youtube.com/watch?v=1HyHVI44XY8",
+      "vorschau": "/Social_Media/social-video-interview-wilhelmy-2021.jpg",
+      "meta": "YouTube · Wiesbadener Kurier · 25. Februar 2021",
+      "alt": "Porträt von Veit Wilhelmy"
     }
   ],
   "netiquette": "*Netiquette:* Wir freuen uns über Diskussionen, auch kontroverse. Beleidigungen, Hetze und Falschbehauptungen löschen wir."
