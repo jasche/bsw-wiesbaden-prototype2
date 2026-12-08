@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=159886",
+      "datum": "8. Dezember 2026",
+      "iso": "2026-12-08T07:32:00+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Fußnotenjagd in Magdeburg – Wie man mit Quellenangaben Politik macht",
       "link": "https://www.nachdenkseiten.de/?p=159866",
       "datum": "7. Dezember 2026",
@@ -63,13 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=159670",
       "datum": "6. Dezember 2026",
       "iso": "2026-12-06T11:00:12+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Das Wörterbuch der Kriegstüchtigkeit LXII – „Elsa“ oder: „Imperialer Furor“ auf „Hochwertziele“",
-      "link": "https://www.nachdenkseiten.de/?p=159665",
-      "datum": "6. Dezember 2026",
-      "iso": "2026-12-06T09:00:59+00:00",
       "autor": "Redaktion"
     }
   ]
