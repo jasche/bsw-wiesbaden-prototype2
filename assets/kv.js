@@ -316,8 +316,36 @@
         header(data);
         // Nur freigegebene Mitteilungen zeigen (Feld "veroeffentlicht" im CMS)
         var list = items(data).filter(function (p) { return p.veroeffentlicht !== false; });
+        if (!document.getElementById('kv-presse-style')) {
+          var pst = document.createElement('style');
+          pst.id = 'kv-presse-style';
+          pst.textContent = '.kv-pmlist{display:flex;flex-direction:column;gap:15px;margin-top:20px}' +
+            '.kv-pmrow{display:flex;align-items:center;gap:20px;padding:20px;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px;transition:box-shadow .2s ease}' +
+            '.kv-pmrow:hover{box-shadow:0 4px 8px rgba(0,0,0,.05)}' +
+            '.kv-pmthumb{flex:0 0 120px;width:120px;aspect-ratio:3/4;display:block;overflow:hidden;border-radius:4px;background:#f3eef1;border:1px solid #e5dbe1;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}' +
+            '.kv-pmthumb:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}' +
+            '.kv-pmthumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}' +
+            '.kv-pmrow-info{flex:1}' +
+            '.kv-pmrow-title{font-size:1.1em;font-weight:bold;color:#333;margin-bottom:6px;line-height:1.35}' +
+            '.kv-pmrow-desc{font-size:.92em;color:#555;line-height:1.5;margin-bottom:8px}' +
+            '.kv-pmrow-desc p{margin:0}' +
+            '.kv-pmrow-desc a{color:#661d4d;font-weight:600;text-decoration:underline}' +
+            '.kv-pmrow-meta{font-size:.8em;color:#999;text-transform:uppercase;font-weight:bold}' +
+            '@media (max-width:700px){.kv-pmrow{flex-direction:column;align-items:flex-start}.kv-pmthumb{flex-basis:auto;width:100%;max-width:200px}}';
+          document.head.appendChild(pst);
+        }
         setHtml('presse-container', list.length
-          ? list.map(function (p, i) { return pmItem(p, i === 0); }).join('')
+          ? '<div class="kv-pmlist">' + list.map(function (p, i) {
+              if (!p.zusammenfassung) return pmItem(p, i === 0);
+              var pdf = esc(safeUrl(p.pdf));
+              var text = md(p.zusammenfassung).replace(/<a href="(\/[^"]*\.pdf)"/g, '<a href="$1" target="_blank" rel="noopener"');
+              var bild = p.vorschau ? '<img src="' + esc(safeUrl(p.vorschau)) + '" alt="" loading="lazy">' : '';
+              return '<div class="kv-pmrow" id="' + pmSlug(p) + '">' +
+                '<a class="kv-pmthumb" href="' + pdf + '" target="_blank" rel="noopener" aria-label="' + esc(p.titel + ' (PDF öffnen)') + '">' + bild + '</a>' +
+                '<div class="kv-pmrow-info"><div class="kv-pmrow-title">' + esc(p.titel) + '</div>' +
+                '<div class="kv-pmrow-desc">' + text + '</div>' +
+                '<div class="kv-pmrow-meta">' + esc(p.meta || p.datum) + '</div></div></div>';
+            }).join('') + '</div>'
           : emptyNote('Aktuelle Pressemitteilungen folgen in Kürze.'));
         setHtml('kv-presse-kontakt', md(data.pressekontakt));
         // Direktlink auf eine ältere Mitteilung: aufklappen und hinscrollen
