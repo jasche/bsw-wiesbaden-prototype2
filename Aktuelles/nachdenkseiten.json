@@ -3,6 +3,55 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Hinweise des Tages II",
+      "link": "https://www.nachdenkseiten.de/?p=160129",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T15:45:50+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Leserbriefe zu „Deutschland, ein Kindergarten“",
+      "link": "https://www.nachdenkseiten.de/?p=160092",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T14:00:02+00:00",
+      "autor": "Redakteur"
+    },
+    {
+      "titel": "Leserbriefe zu „Cem Özdemir pflegt im Deutschlandfunk ganz ungestört die grünen Lebenslügen“",
+      "link": "https://www.nachdenkseiten.de/?p=160069",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T13:00:13+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Der Ukraine-Krieg weitet sich aus – mit Unterstützung der NATO?",
+      "link": "https://www.nachdenkseiten.de/?p=160061",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T10:01:20+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Grünen-Parteitag: „Slava Ukraini! Slava Ukraini!“",
+      "link": "https://www.nachdenkseiten.de/?p=160049",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T09:00:58+00:00",
+      "autor": "Tobias Riegel"
+    },
+    {
+      "titel": "Wir rüsten auf! 150 neue Bundeswehrverbände und Dienststellen – „Aufwuchs in allen Bereichen“",
+      "link": "https://www.nachdenkseiten.de/?p=160022",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T08:00:57+00:00",
+      "autor": "Marcus Klöckner"
+    },
+    {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=160051",
+      "datum": "11. Dezember 2026",
+      "iso": "2026-12-11T07:25:19+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Leserbriefe zu „Journalisten und die Coronazeit: Das ist noch ein langer Weg“",
       "link": "https://www.nachdenkseiten.de/?p=160042",
       "datum": "10. Dezember 2026",
@@ -21,55 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160010",
       "datum": "10. Dezember 2026",
       "iso": "2026-12-10T10:00:32+00:00",
-      "autor": "Jens Berger"
-    },
-    {
-      "titel": "Merz als Hamlet – Merz als Macbeth",
-      "link": "https://www.nachdenkseiten.de/?p=159996",
-      "datum": "10. Dezember 2026",
-      "iso": "2026-12-10T09:00:52+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "„Desinformation“ und Medienmacht: Was die „USAID Files“ in Osteuropa belegen",
-      "link": "https://www.nachdenkseiten.de/?p=159977",
-      "datum": "10. Dezember 2026",
-      "iso": "2026-12-10T08:00:32+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Hinweise des Tages",
-      "link": "https://www.nachdenkseiten.de/?p=159993",
-      "datum": "10. Dezember 2026",
-      "iso": "2026-12-10T07:31:04+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Videohinweise am Mittwoch",
-      "link": "https://www.nachdenkseiten.de/?p=159983",
-      "datum": "9. Dezember 2026",
-      "iso": "2026-12-09T15:42:10+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Blaues Wunder enträtselt: Politik für die AfD stärkt die AfD …",
-      "link": "https://www.nachdenkseiten.de/?p=159970",
-      "datum": "9. Dezember 2026",
-      "iso": "2026-12-09T13:00:07+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Aufklärung unterm Baum: Unsere Sachbuch-Empfehlungen zu Weihnachten",
-      "link": "https://www.nachdenkseiten.de/?p=159933",
-      "datum": "9. Dezember 2026",
-      "iso": "2026-12-09T11:00:18+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Deutschland, ein Kindergarten",
-      "link": "https://www.nachdenkseiten.de/?p=159960",
-      "datum": "9. Dezember 2026",
-      "iso": "2026-12-09T10:00:42+00:00",
       "autor": "Jens Berger"
     }
   ]
