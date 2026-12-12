@@ -3,6 +3,34 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Lang lebe das Kino – jetzt erst recht",
+      "link": "https://www.nachdenkseiten.de/?p=160081",
+      "datum": "12. Dezember 2026",
+      "iso": "2026-12-12T11:00:36+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Leserbriefe zu „Die „Brandgefährlich: BND darf nun „Schattenkrieg“ gegen Russland führen – am Parlament vorbei“",
+      "link": "https://www.nachdenkseiten.de/?p=160074",
+      "datum": "12. Dezember 2026",
+      "iso": "2026-12-12T09:00:35+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Videohinweise am Samstag",
+      "link": "https://www.nachdenkseiten.de/?p=160132",
+      "datum": "12. Dezember 2026",
+      "iso": "2026-12-12T08:00:59+00:00",
+      "autor": "Redakteur"
+    },
+    {
+      "titel": "Termine der Gesprächskreise",
+      "link": "https://www.nachdenkseiten.de/?p=160135",
+      "datum": "12. Dezember 2026",
+      "iso": "2026-12-12T08:00:36+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Hinweise des Tages II",
       "link": "https://www.nachdenkseiten.de/?p=160129",
       "datum": "11. Dezember 2026",
@@ -43,34 +71,6 @@
       "datum": "11. Dezember 2026",
       "iso": "2026-12-11T08:00:57+00:00",
       "autor": "Marcus Klöckner"
-    },
-    {
-      "titel": "Hinweise des Tages",
-      "link": "https://www.nachdenkseiten.de/?p=160051",
-      "datum": "11. Dezember 2026",
-      "iso": "2026-12-11T07:25:19+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Leserbriefe zu „Journalisten und die Coronazeit: Das ist noch ein langer Weg“",
-      "link": "https://www.nachdenkseiten.de/?p=160042",
-      "datum": "10. Dezember 2026",
-      "iso": "2026-12-10T14:00:40+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Eine neue Regierung in Israel – das Ende von Netanyahus Kriegspolitik?",
-      "link": "https://www.nachdenkseiten.de/?p=160002",
-      "datum": "10. Dezember 2026",
-      "iso": "2026-12-10T11:00:39+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Verschwörungsgläubiger des Tages: Friedrich Merz",
-      "link": "https://www.nachdenkseiten.de/?p=160010",
-      "datum": "10. Dezember 2026",
-      "iso": "2026-12-10T10:00:32+00:00",
-      "autor": "Jens Berger"
     }
   ]
 }
