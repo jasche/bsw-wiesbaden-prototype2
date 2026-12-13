@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Leserbriefe zu „Die Brandmauer ist tot, es lebe die Brandmauer“",
+      "link": "https://www.nachdenkseiten.de/?p=160095",
+      "datum": "12. Dezember 2026",
+      "iso": "2026-12-12T14:00:05+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Lang lebe das Kino – jetzt erst recht",
       "link": "https://www.nachdenkseiten.de/?p=160081",
       "datum": "12. Dezember 2026",
@@ -64,13 +71,6 @@
       "datum": "11. Dezember 2026",
       "iso": "2026-12-11T09:00:58+00:00",
       "autor": "Tobias Riegel"
-    },
-    {
-      "titel": "Wir rüsten auf! 150 neue Bundeswehrverbände und Dienststellen – „Aufwuchs in allen Bereichen“",
-      "link": "https://www.nachdenkseiten.de/?p=160022",
-      "datum": "11. Dezember 2026",
-      "iso": "2026-12-11T08:00:57+00:00",
-      "autor": "Marcus Klöckner"
     }
   ]
 }
