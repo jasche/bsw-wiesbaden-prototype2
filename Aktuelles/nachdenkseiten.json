@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=160168",
+      "datum": "14. Dezember 2026",
+      "iso": "2026-12-14T07:30:16+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Eine sehr traurige Nachricht: Jens Berger ist tot",
+      "link": "https://www.nachdenkseiten.de/?p=160158",
+      "datum": "14. Dezember 2026",
+      "iso": "2026-12-14T06:37:02+00:00",
+      "autor": "Albrecht Müller"
+    },
+    {
       "titel": "Leserbriefe zu „Dunkelflaute – Strom teuer wie nie, doch das ist gar nicht das eigentliche Problem“",
       "link": "https://www.nachdenkseiten.de/?p=160103",
       "datum": "13. Dezember 2026",
@@ -56,20 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160074",
       "datum": "12. Dezember 2026",
       "iso": "2026-12-12T09:00:35+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Videohinweise am Samstag",
-      "link": "https://www.nachdenkseiten.de/?p=160132",
-      "datum": "12. Dezember 2026",
-      "iso": "2026-12-12T08:00:59+00:00",
-      "autor": "Redakteur"
-    },
-    {
-      "titel": "Termine der Gesprächskreise",
-      "link": "https://www.nachdenkseiten.de/?p=160135",
-      "datum": "12. Dezember 2026",
-      "iso": "2026-12-12T08:00:36+00:00",
       "autor": "Redaktion"
     }
   ]
