@@ -290,7 +290,22 @@
       load('aktuelles.json').then(function (data) {
         header(data);
         var list = items(data);
-        setHtml('aktuelles-container', list.length ? list.map(newsItem).join('') : emptyNote('Neue Meldungen folgen in Kürze.'));
+        if (!list.length) {
+          setHtml('aktuelles-container', emptyNote('Neue Meldungen folgen in Kürze.'));
+          return;
+        }
+        // Neueste zuerst; Meldungen, die älter als 3 Monate sind, kommen ins Archiv
+        var dated = list.map(function (n, i) { return { n: n, t: newsTime(n.datum), i: i }; });
+        dated.sort(function (a, b) { return (b.t - a.t) || (a.i - b.i); });
+        var limit = new Date();
+        limit.setMonth(limit.getMonth() - 3);
+        var current = dated.filter(function (d) { return d.t >= limit.getTime(); });
+        var archive = dated.filter(function (d) { return d.t < limit.getTime(); });
+        function block(arr) { return arr.map(function (d) { return newsCollapsible(d.n); }).join(''); }
+        setHtml('aktuelles-container',
+          block(current) +
+          (archive.length ? '<h2 class="kv-archiv-h">Nachrichten-Archiv</h2>' + block(archive) : ''));
+        initNewsToggles(document.getElementById('aktuelles-container'));
       }).catch(function (e) { showError('aktuelles-container', e); });
 
       // Lesetipps: NachDenkSeiten (stündlich per GitHub Action aktualisiert)
@@ -481,6 +496,67 @@
     return '<div class="news-item"><span class="news-date">' + esc(n.datum) + '</span>' +
       '<h3 class="news-title">' + esc(n.titel) + '</h3>' + md(n.text) + flyer + '</div>';
   }
+
+  // Datum einer Meldung als Zahl (z. B. "3. und 4. Dezember 2026" oder "Mai 2026"); unlesbar = aktuell
+  function newsTime(text) {
+    var months = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
+    var m = String(text || '').toLowerCase().match(/(?:(\d{1,2})\.\s*(?:und\s*\d{1,2}\.\s*)?)?([a-zäöü]+)\s+(\d{4})/);
+    if (m) {
+      var mi = months.indexOf(m[2]);
+      if (mi > -1) return new Date(+m[3], mi, m[1] ? +m[1] : 1).getTime();
+    }
+    return Date.now();
+  }
+
+  // Meldung zum Aufklappen: zunächst Überschrift + 2 Zeilen, nach Klick der ganze Text
+  function newsCollapsible(n) {
+    var flyer = '';
+    if (n.link) {
+      var linkText = n.link_text || 'Als PDF ansehen';
+      flyer = '<a class="kv-flyer" href="' + esc(safeUrl(n.link)) + '" target="_blank" rel="noopener">' +
+        (n.bild ? '<img src="' + esc(safeUrl(n.bild)) + '" alt="' + esc(linkText) + '" loading="lazy">' : '') +
+        '<span>' + esc(linkText) + '</span></a>';
+    }
+    return '<div class="news-item kv-collapsible"><span class="news-date">' + esc(n.datum) + '</span>' +
+      '<h3 class="news-title">' + esc(n.titel) + '</h3>' +
+      '<div class="kv-news-body">' + md(n.text) + flyer + '</div>' +
+      '<button type="button" class="kv-news-toggle" aria-expanded="false">Weiterlesen ▾</button></div>';
+  }
+
+  function initNewsToggles(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.kv-collapsible'), function (box) {
+      var body = box.querySelector('.kv-news-body');
+      var btn = box.querySelector('.kv-news-toggle');
+      var title = box.querySelector('.news-title');
+      function toggle() {
+        var open = box.classList.toggle('kv-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Weniger anzeigen ▴' : 'Weiterlesen ▾';
+      }
+      // Ist die Meldung ohnehin kurz, braucht sie keinen Knopf
+      if (body.scrollHeight <= body.clientHeight + 4 && !body.querySelector('.kv-flyer')) {
+        box.classList.add('kv-short');
+        return;
+      }
+      btn.addEventListener('click', toggle);
+      title.addEventListener('click', toggle);
+    });
+  }
+
+  (function () {
+    var s = document.createElement('style');
+    s.textContent = '.kv-collapsible .kv-news-body{max-height:3.3em;overflow:hidden;position:relative}' +
+      '.kv-collapsible .kv-news-body:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.2em;background:linear-gradient(rgba(255,255,255,0),#fff)}' +
+      '.kv-collapsible .kv-news-body>*:first-child{margin-top:0}' +
+      '.kv-collapsible.kv-open .kv-news-body{max-height:none;overflow:visible}' +
+      '.kv-collapsible.kv-open .kv-news-body:after,.kv-collapsible.kv-short .kv-news-body:after{display:none}' +
+      '.kv-collapsible .news-title{cursor:pointer}.kv-collapsible.kv-short .news-title{cursor:default}' +
+      '.kv-news-toggle{background:none;border:0;padding:.4em 0;margin-top:.3em;color:#661d4d;font-weight:600;font-size:.9em;cursor:pointer;font-family:inherit}' +
+      '.kv-news-toggle:hover{text-decoration:underline}.kv-collapsible.kv-short .kv-news-toggle{display:none}' +
+      '.kv-archiv-h{margin-top:2em}';
+    document.head.appendChild(s);
+  })();
 
   // Darstellung des Flyer-Links (kleines Vorschaubild, in der Hausfarbe beschriftet)
   (function () {
