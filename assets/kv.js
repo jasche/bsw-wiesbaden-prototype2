@@ -533,6 +533,10 @@
         var open = box.classList.toggle('kv-open');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         btn.textContent = open ? 'Weniger anzeigen ▴' : 'Weiterlesen ▾';
+        // Beim Einklappen zurück zur Meldung springen, falls ihr Anfang nicht mehr im Bild ist
+        if (!open && box.getBoundingClientRect().top < 0) {
+          box.scrollIntoView({ block: 'start' });
+        }
       }
       // Ist die Meldung ohnehin kurz, braucht sie keinen Knopf
       if (body.scrollHeight <= body.clientHeight + 4 && !body.querySelector('.kv-flyer')) {
@@ -554,7 +558,7 @@
       '.kv-collapsible .news-title{cursor:pointer}.kv-collapsible.kv-short .news-title{cursor:default}' +
       '.kv-news-toggle{background:none;border:0;padding:.4em 0;margin-top:.3em;color:#661d4d;font-weight:600;font-size:.9em;cursor:pointer;font-family:inherit}' +
       '.kv-news-toggle:hover{text-decoration:underline}.kv-collapsible.kv-short .kv-news-toggle{display:none}' +
-      '.kv-archiv-h{margin-top:2em}';
+      '.kv-archiv-h{margin-top:2em}.kv-collapsible{scroll-margin-top:90px}';
     document.head.appendChild(s);
   })();
 
