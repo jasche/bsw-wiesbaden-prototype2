@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Videohinweise am Mittwoch",
+      "link": "https://www.nachdenkseiten.de/?p=160288",
+      "datum": "16. Dezember 2026",
+      "iso": "2026-12-16T15:38:50+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Staatsraison zwischen Täuschung und Verblendung – Abraham Melzers neues Buch „Der Zionismus begann mit einer Lüge“",
       "link": "https://www.nachdenkseiten.de/?p=160238",
       "datum": "16. Dezember 2026",
@@ -64,13 +71,6 @@
       "datum": "15. Dezember 2026",
       "iso": "2026-12-15T08:00:27+00:00",
       "autor": "Marcus Klöckner"
-    },
-    {
-      "titel": "Hinweise des Tages",
-      "link": "https://www.nachdenkseiten.de/?p=160186",
-      "datum": "15. Dezember 2026",
-      "iso": "2026-12-15T07:35:23+00:00",
-      "autor": "Redaktion"
     }
   ]
 }
