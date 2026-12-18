@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Hinweise des Tages II",
+      "link": "https://www.nachdenkseiten.de/?p=160442",
+      "datum": "18. Dezember 2026",
+      "iso": "2026-12-18T15:45:11+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Leserbriefe zu „Widerspruchslösung: „Wollen wir wirklich Obdachlose per Gesetz zu Ersatzteillagern für Organe erklären?““",
       "link": "https://www.nachdenkseiten.de/?p=160301",
       "datum": "18. Dezember 2026",
@@ -63,13 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160298",
       "datum": "17. Dezember 2026",
       "iso": "2026-12-17T10:00:18+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "„Investitionsschutzgesetz“ gegen Vergesellschaftungen: Die Immobilien-Lobby und ihre Politiker ziehen jetzt blank",
-      "link": "https://www.nachdenkseiten.de/?p=160321",
-      "datum": "17. Dezember 2026",
-      "iso": "2026-12-17T09:00:34+00:00",
       "autor": "Redaktion"
     }
   ]
