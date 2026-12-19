@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Termine der Gesprächskreise",
+      "link": "https://www.nachdenkseiten.de/?p=160451",
+      "datum": "19. Dezember 2026",
+      "iso": "2026-12-19T07:00:26+00:00",
+      "autor": "Redakteur"
+    },
+    {
       "titel": "Hinweise des Tages II",
       "link": "https://www.nachdenkseiten.de/?p=160442",
       "datum": "18. Dezember 2026",
@@ -64,13 +71,6 @@
       "datum": "17. Dezember 2026",
       "iso": "2026-12-17T11:00:27+00:00",
       "autor": "Marcus Klöckner"
-    },
-    {
-      "titel": "„Es geht darum, das Volk vor die Eliten zu stellen“ – Rede des stellvertretenden kubanischen Botschafters auf dem Friedensratschlag 2026",
-      "link": "https://www.nachdenkseiten.de/?p=160298",
-      "datum": "17. Dezember 2026",
-      "iso": "2026-12-17T10:00:18+00:00",
-      "autor": "Redaktion"
     }
   ]
 }
