@@ -3,6 +3,27 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Leserbriefe zu „Über Demokratie in China und Deutschland“",
+      "link": "https://www.nachdenkseiten.de/?p=160347",
+      "datum": "19. Dezember 2026",
+      "iso": "2026-12-19T11:00:39+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Alles unklar: Das Attentat vom Breitscheidplatz ist und bleibt auch zehn Jahre danach eine Blackbox",
+      "link": "https://www.nachdenkseiten.de/?p=160406",
+      "datum": "19. Dezember 2026",
+      "iso": "2026-12-19T09:00:23+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Videohinweise am Samstag",
+      "link": "https://www.nachdenkseiten.de/?p=160448",
+      "datum": "19. Dezember 2026",
+      "iso": "2026-12-19T08:00:04+00:00",
+      "autor": "Redakteur"
+    },
+    {
       "titel": "Termine der Gesprächskreise",
       "link": "https://www.nachdenkseiten.de/?p=160451",
       "datum": "19. Dezember 2026",
@@ -50,27 +71,6 @@
       "datum": "18. Dezember 2026",
       "iso": "2026-12-18T07:16:45+00:00",
       "autor": "Redaktion"
-    },
-    {
-      "titel": "Leserbriefe zu „Eine sehr traurige Nachricht: Jens Berger ist tot“ und „Für Jens“",
-      "link": "https://www.nachdenkseiten.de/?p=160367",
-      "datum": "17. Dezember 2026",
-      "iso": "2026-12-17T15:52:35+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Leserbriefe zu „Deutschland im Ausnahmezustand – demokratischer Block gegen die AfD“",
-      "link": "https://www.nachdenkseiten.de/?p=160313",
-      "datum": "17. Dezember 2026",
-      "iso": "2026-12-17T13:00:43+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Soldaten im Kindergarten: MDR „berichtet“ vom „Zwergenhügel“",
-      "link": "https://www.nachdenkseiten.de/?p=160317",
-      "datum": "17. Dezember 2026",
-      "iso": "2026-12-17T11:00:27+00:00",
-      "autor": "Marcus Klöckner"
     }
   ]
 }
