@@ -176,7 +176,7 @@
           var mail = k.email ? '<a href="mailto:' + esc(k.email) + '">' + esc(k.email) + '</a>' : '';
           var tel = k.phone ? '<a href="tel:' + esc(String(k.phone).replace(/[^\d+]/g, '')) + '">' + esc(k.phone) + '</a>' : '';
           return '<div class="kv-fk-item"><b>' + esc(k.role) + '</b><br>' + esc(k.name) +
-            (mail ? '<br>' + mail : '') + (tel ? '<br>' + tel : '') + '</div>';
+            (k.anschrift ? '<br>' + esc(k.anschrift) : '') + (mail ? '<br>' + mail : '') + (tel ? '<br>' + tel : '') + '</div>';
         }).join('') + '</div><p><a href="/Kontakt/">Alle Kontaktmöglichkeiten</a></p></div>';
       foot.parentNode.insertBefore(box, foot);
     }).catch(function (e) { console.warn('Kontakt im Fuß nicht geladen', e); });
@@ -188,11 +188,67 @@
   function personCards(list) {
     return list.map(function (p) {
       var foto = p.foto ? '<img class="kv-foto" src="' + esc(safeUrl(p.foto)) + '" alt="' + esc(p.name) + '">' : '';
-      return '<div class="kv-person">' + foto +
+      return '<div class="kv-person"' + (p.id ? ' id="' + esc(p.id) + '"' : '') + '>' + foto +
         '<h3 style="margin-bottom:0.2em;">' + esc(p.name) + '</h3>' +
         '<p style="margin-bottom:0.8em;"><b>' + esc(p.role) + '</b></p>' +
         md(p.bio) + '</div>';
     }).join('');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Kalenderdatei (.ics) aus den Terminen: Datum und Uhrzeit werden aus den Textfeldern gelesen
+  // ---------------------------------------------------------------------------
+  var MONATE = { januar: 1, februar: 2, 'märz': 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
+
+  function parseTermin(t) {
+    var d = /(\d{1,2})\.\s*([A-Za-zÄÖÜäöüß]+)\s+(\d{4})/.exec(t.datum || '');
+    if (!d) return null;
+    var m = MONATE[d[2].toLowerCase()];
+    if (!m) return null;
+    var tm = /(\d{1,2}):(\d{2})/.exec(t.uhrzeit || '');
+    return { y: +d[3], m: m, d: +d[1], h: tm ? +tm[1] : null, min: tm ? +tm[2] : 0 };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function icsText(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+
+  function icsFold(line) {
+    var out = '';
+    while (line.length > 74) { out += line.slice(0, 74) + '\r\n '; line = line.slice(74); }
+    return out + line;
+  }
+
+  function makeIcs(pairs) {
+    var stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
+    var events = [];
+    pairs.forEach(function (pr) {
+      var t = pr[0], p = parseTermin(t);
+      if (!p) return;
+      var day = p.y + pad2(p.m) + pad2(p.d);
+      var l = ['BEGIN:VEVENT', 'UID:' + day + '-' + pr[1] + '@bsw-wiesbaden-kv.de', 'DTSTAMP:' + stamp];
+      if (p.h == null) l.push('DTSTART;VALUE=DATE:' + day);
+      else { l.push('DTSTART:' + day + 'T' + pad2(p.h) + pad2(p.min) + '00'); l.push('DURATION:PT2H'); }
+      l.push('SUMMARY:' + icsText(t.titel));
+      if (t.ort) l.push('LOCATION:' + icsText(t.ort));
+      l.push('DESCRIPTION:' + icsText('BSW Wiesbaden' + (t.uhrzeit ? ' – ' + t.uhrzeit : '') + '. Die Dauer ist nicht angegeben (hier: 2 Stunden). Mehr unter https://www.bsw-wiesbaden-kv.de/Termine/'));
+      l.push('END:VEVENT');
+      events.push(l.map(icsFold).join('\r\n'));
+    });
+    if (!events.length) return '';
+    return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BSW Wiesbaden//Termine//DE\r\nCALSCALE:GREGORIAN\r\n' + events.join('\r\n') + '\r\nEND:VCALENDAR\r\n';
+  }
+
+  function downloadFile(name, text) {
+    var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
   var RENDER = {
@@ -272,13 +328,19 @@
         var list = items(data);
         setHtml('vorstand-container', list.length ? personCards(list) : emptyNote('Die Vorstellung des Vorstands folgt in Kürze.'));
         setHtml('kv-outro', md(data.schlusswort));
+        if (location.hash && el(location.hash.slice(1))) el(location.hash.slice(1)).scrollIntoView();
                 var m = data.menschen || {};
         setHtml('kv-menschen', (m.ueberschrift ? '<h2>' + esc(m.ueberschrift) + '</h2>' : '') + md(m.einleitung) + (m.hinweis ? emptyNote(m.hinweis) : ''));
       }).catch(function (e) { showError('vorstand-container', e); });
     },
 
     fraktion: function () {
-      return load('fraktion.json').then(function (data) {
+      // Personen stehen nur in Vorstand/vorstand.json; hier genügt {"person": "kennung", "role": "Funktion in der Fraktion"}.
+      // Kontaktdaten der Fraktion stehen in Kontakt/kontakt.json (Eintrag mit "bereich": "fraktion").
+      var people = load('/Vorstand/vorstand.json').then(function (d) { return items(d); }).catch(function () { return []; });
+      var kontakte = load('/Kontakt/kontakt.json').then(function (d) { return items(d); }).catch(function () { return []; });
+      return Promise.all([load('fraktion.json'), people, kontakte]).then(function (res) {
+        var data = res[0], pool = res[1], kontaktListe = res[2];
         header(data);
         var list = items(data);
         var antr = (Array.isArray(data.antraege) ? data.antraege : []).map(function (d) {
@@ -304,9 +366,22 @@
             '@media (max-width:600px){.download-item{flex-direction:column;align-items:flex-start}.download-info{margin-bottom:15px;padding-right:0}}';
           document.head.appendChild(st);
         }
-        setHtml('fraktion-container', (list.length ? personCards(list) : '') + md(data.arbeit) +
+        var kf = kontaktListe.filter(function (k) { return k.bereich === 'fraktion'; })[0];
+        var kontaktHtml = kf
+          ? md('**Kontakt zur Fraktion:** ' + [kf.anschrift,
+              kf.email ? 'E-Mail: [' + kf.email + '](mailto:' + kf.email + ')' : '',
+              kf.phone ? 'Telefon: [' + kf.phone + '](tel:' + String(kf.phone).replace(/\s/g, '') + ')' : ''].filter(Boolean).join(' · '))
+          : md(data.kontakt);
+        var cards = list.map(function (e) {
+          var p = e.person && pool.filter(function (x) { return x.id === e.person; })[0];
+          if (!p) return personCards([e]);
+          var foto = p.foto ? '<img class="kv-foto kv-foto-mini" src="' + esc(safeUrl(p.foto)) + '" alt="' + esc(p.name) + '">' : '';
+          return '<div class="kv-mini">' + foto + '<div><h3>' + esc(p.name) + '</h3><p><b>' + esc(e.role || p.role) + '</b></p>' +
+            '<p><a href="/Vorstand/#' + esc(p.id) + '">Vorstellung und Lebenslauf ansehen</a></p></div></div>';
+        }).join('');
+        setHtml('fraktion-container', cards + md(data.arbeit) +
           (antr ? md('### ' + (data.antraege_titel || 'Unsere Anträge')).replace('<h3>', '<h3 id="antraege">') + '<div class="download-list">' + antr + '</div>' : '') +
-          md(data.kontakt));
+          kontaktHtml);
         if (location.hash === '#antraege' && el('antraege')) el('antraege').scrollIntoView();
       }).catch(function (e) { showError('fraktion-container', e); });
     },
@@ -334,11 +409,26 @@
       return load('termine.json').then(function (data) {
         header(data);
         var list = items(data);
-        setHtml('termine-container', list.length ? list.map(function (t) {
+        setHtml('termine-container', list.length ? (list.some(function (t) { return parseTermin(t); })
+          ? '<button type="button" class="kv-cal kv-cal-alle" data-cal="alle">Alle Termine als Kalenderdatei (.ics)</button>' : '') +
+          list.map(function (t, i) {
           return '<div class="kv-termin"><h3>' + esc(t.titel) + '</h3>' +
             '<div class="termin-meta"><b>Wann:</b> ' + esc(t.datum) + (t.uhrzeit ? ', ' + esc(t.uhrzeit) : '') + '<br>' +
-            '<b>Wo:</b> ' + esc(t.ort) + '</div>' + md(t.beschreibung) + '</div>';
+            '<b>Wo:</b> ' + esc(t.ort) + '</div>' + md(t.beschreibung) +
+            (parseTermin(t) ? '<button type="button" class="kv-cal" data-cal="' + i + '">In den Kalender eintragen (.ics)</button>' : '') + '</div>';
         }).join('') : emptyNote('Neue Termine werden in Kürze bekanntgegeben.'));
+        var box = el('termine-container');
+        if (box && !box.getAttribute('data-cal-init')) {
+          box.setAttribute('data-cal-init', '1');
+          box.addEventListener('click', function (ev) {
+            var b = ev.target.closest && ev.target.closest('[data-cal]');
+            if (!b) return;
+            var which = b.getAttribute('data-cal');
+            var sel = which === 'alle' ? list.map(function (t, i) { return [t, i]; }) : [[list[+which], +which]];
+            var ics = makeIcs(sel);
+            if (ics) downloadFile(which === 'alle' ? 'bsw-wiesbaden-termine.ics' : 'bsw-wiesbaden-termin.ics', ics);
+          });
+        }
       }).catch(function (e) { showError('termine-container', e); });
     },
 
@@ -499,7 +589,7 @@
             ? '<div class="contact-detail"><span>✉️</span> <a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></div>'
             : '<div class="contact-detail"><span>✉️</span> ' + esc(p.email) + '</div>');
           return '<div class="contact-card"><div class="contact-role">' + esc(p.role) + '</div>' +
-            '<h3 class="contact-name">' + esc(p.name) + '</h3>' + mail + phone + '</div>';
+            '<h3 class="contact-name">' + esc(p.name) + '</h3>' + (p.anschrift ? '<div class="contact-detail"><span>📍</span> ' + esc(p.anschrift) + '</div>' : '') + mail + phone + '</div>';
         }).join('') + '</div>' + md(data.hinweis));
       }).catch(function (e) { showError('kontakt-container', e); });
     },
@@ -694,7 +784,11 @@
     '.kv-einstieg:hover{background:#4a1437}.kv-einstieg b{display:block;font-size:1.15em;margin-bottom:.2em}.kv-einstieg span{font-size:.92em;opacity:.92}' +
     '.kv-nh details{border-bottom:1px solid #eee;padding:.8em 0}.kv-nh summary{cursor:pointer;font-weight:bold;color:#661d4d;font-size:1.05em}' +
     '.kv-nh details p{margin:.7em 0 0}' +
-    '#antraege{scroll-margin-top:90px}' +
+    '#antraege,.kv-person{scroll-margin-top:90px}' +
+    '.kv-mini{display:flex;align-items:center;gap:20px;margin:0 0 1.5rem 0;padding:1em 1.2em;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px}' +
+    '.kv-mini h3{margin:0 0 .2em}.kv-mini p{margin:0 0 .4em}.kv-foto-mini{float:none;margin:0;flex:0 0 96px;width:96px;height:96px}' +
+    '.kv-cal{background:none;border:1px solid #661d4d;color:#661d4d;border-radius:4px;padding:.45em .9em;font:inherit;font-size:.9em;font-weight:600;cursor:pointer;margin-top:.4em}' +
+    '.kv-cal:hover{background:#661d4d;color:#fff}.kv-cal-alle{margin:0 0 1.5em 0}' +
     '@media (max-width:600px){.kv-thumb{width:100%;flex-basis:auto;height:220px;margin:0 0 15px 0}}';
 
   // Favicon (BSW-"B" wie beim Landesverband Hessen), Dateien liegen lokal in /assets/icons/
