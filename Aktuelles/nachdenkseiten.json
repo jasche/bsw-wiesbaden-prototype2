@@ -3,6 +3,27 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Leserbriefe zu „Neues Musterungszentrum ist „für alle leicht zu erreichen“ – Hofberichterstattung in der Tagesschau“",
+      "link": "https://www.nachdenkseiten.de/?p=160403",
+      "datum": "20. Dezember 2026",
+      "iso": "2026-12-20T11:00:10+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Das Wörterbuch der Kriegstüchtigkeit LXIV – „Der Dritte Weltkrieg: Wann, wo und wie?“",
+      "link": "https://www.nachdenkseiten.de/?p=160256",
+      "datum": "20. Dezember 2026",
+      "iso": "2026-12-20T09:00:42+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Hinweise der Woche",
+      "link": "https://www.nachdenkseiten.de/?p=160433",
+      "datum": "20. Dezember 2026",
+      "iso": "2026-12-20T08:00:17+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Leserbriefe zu „Über Demokratie in China und Deutschland“",
       "link": "https://www.nachdenkseiten.de/?p=160347",
       "datum": "19. Dezember 2026",
@@ -50,27 +71,6 @@
       "datum": "18. Dezember 2026",
       "iso": "2026-12-18T10:00:55+00:00",
       "autor": "Marcus Klöckner"
-    },
-    {
-      "titel": "Das „Metalltarif-Massaker“ und die nächste Zeitenwende",
-      "link": "https://www.nachdenkseiten.de/?p=160355",
-      "datum": "18. Dezember 2026",
-      "iso": "2026-12-18T09:00:45+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Welchen Rundfunk wollen wir? Sachsen-Anhalt bringt Bewegung in eine festgefahrene Debatte",
-      "link": "https://www.nachdenkseiten.de/?p=160390",
-      "datum": "18. Dezember 2026",
-      "iso": "2026-12-18T08:00:48+00:00",
-      "autor": "Maike Gosch"
-    },
-    {
-      "titel": "Hinweise des Tages",
-      "link": "https://www.nachdenkseiten.de/?p=160386",
-      "datum": "18. Dezember 2026",
-      "iso": "2026-12-18T07:16:45+00:00",
-      "autor": "Redaktion"
     }
   ]
 }
