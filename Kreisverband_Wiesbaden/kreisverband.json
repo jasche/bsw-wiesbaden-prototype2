@@ -1,7 +1,7 @@
 {
   "startseite": {
     "titel": "Frieden beginnt vor Ort. Auch in Wiesbaden.",
-    "text": "Wir sind das BSW – Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft – in der hessischen Landeshauptstadt. Wir stehen für Diplomatie statt Aufrüstung, für bezahlbares Wohnen und für eine Stadt, die zuerst für ihre Bürgerinnen und Bürger da ist.\n[Mitreden](/Mitreden/) · [Termine](/Termine/) · [Förderer werden](/Kreisverband_Wiesbaden/#spenden-section)"
+    "text": "Wir sind das BSW – Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft – in der hessischen Landeshauptstadt. Wir stehen für Diplomatie statt Aufrüstung, für bezahlbares Wohnen und für eine Stadt, die zuerst für ihre Bürgerinnen und Bürger da ist."
   },
   "ueberschrift": "Willkommen beim BSW Wiesbaden",
   "einleitung": "In kaum einer deutschen Stadt ist die Frage von Krieg und Frieden so nah wie in Wiesbaden. In der Lucius-D.-Clay-Kaserne in Erbenheim sitzt das Hauptquartier der US-Armee für Europa und Afrika; von hier aus wird ein großer Teil der militärischen Unterstützung für die Ukraine koordiniert. Eine Stadt, die so tief in diesen Krieg eingebunden ist, braucht eine Stimme für Verhandlungen, Abrüstung und Entspannung. Diese Stimme wollen wir sein.\nGleichzeitig erleben die Menschen in Wiesbaden jeden Tag, wohin falsche Prioritäten führen: Der Verteidigungsetat des Bundes ist binnen zwei Jahren von 52 auf 108 Milliarden Euro gestiegen, während Mieten steigen, Kliniken um ihre Existenz kämpfen und die Stadt neue Schulden machen muss, um Schulen und Straßen instand zu halten. Das wollen wir umdrehen.",
@@ -19,6 +19,28 @@
       "text": "Bezahlbare Energie, ein ÖPNV, der funktioniert, und eine Migrationspolitik mit Herz und Verstand.\n[Zum Programm](/Program/)"
     }
   ],
+  "neu_hier": {
+    "ueberschrift": "Neu hier?",
+    "einleitung": "Die wichtigsten Antworten für den Anfang.",
+    "fragen": [
+      {
+        "frage": "Wer ist das BSW Wiesbaden?",
+        "antwort": "Wir sind der Kreisverband des BSW in der hessischen Landeshauptstadt. Im Rathaus arbeiten wir in der Fraktion FREIE WÄHLER/BSW/BIG mit. Mehr dazu auf der Seite [Fraktion im Rathaus](/Fraktion/)."
+      },
+      {
+        "frage": "Wie kann ich mitmachen?",
+        "antwort": "Sie können [Unterstützer werden](https://bsw-vg.de/unterstuetzer-werden/), zu unseren [Terminen](/Termine/) kommen oder uns Ihr Anliegen fürs Rathaus [schreiben](/Kontakt/)."
+      },
+      {
+        "frage": "Wie erreiche ich den Kreisverband?",
+        "antwort": "Per E-Mail an bsw.wiesbaden.kv@gmail.com. Alle Ansprechpersonen finden Sie unter [Kontakt](/Kontakt/)."
+      },
+      {
+        "frage": "Wo finde ich Pressemitteilungen und Material?",
+        "antwort": "Pressemitteilungen stehen unter [Presse](/Presse/), Plakate und Pressefotos im [Downloadbereich](/Downloadbereich/)."
+      }
+    ]
+  },
   "rathaus": "### Unsere Stimme im Rathaus\nSeit der Kommunalwahl im März 2026 ist das BSW in der Wiesbadener Stadtverordnetenversammlung vertreten und arbeitet in der Fraktion FREIE WÄHLER/BSW/BIG mit. Unser Kreisvorsitzender Eugen Appelhans gehört dem ehrenamtlichen Magistrat an. [Zur Fraktion](/Fraktion/)",
   "spenden": {
     "anzeigen": false,
