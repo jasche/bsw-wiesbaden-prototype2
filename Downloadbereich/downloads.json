@@ -43,6 +43,35 @@
           "size": "3,2 MB"
         }
       ]
+    },
+    {
+      "titel": "Satzung und Ordnungen",
+      "eintraege": [
+        {
+          "title": "Bundessatzung des BSW",
+          "description": "Satzung der Bundespartei (Datei liegt bei bsw-vg.de).",
+          "file": "https://bsw-vg.de/wp-content/uploads/2026/12/261127_BSW_Bundessatzung.pdf",
+          "type": "PDF"
+        },
+        {
+          "title": "Finanzordnung",
+          "description": "Finanzordnung der Bundespartei (Datei liegt bei bsw-vg.de).",
+          "file": "https://bsw-vg.de/wp-content/uploads/2024/01/Finanzordnung_BSW.pdf",
+          "type": "PDF"
+        },
+        {
+          "title": "Schiedsordnung",
+          "description": "Schiedsordnung der Bundespartei (Datei liegt bei bsw-vg.de).",
+          "file": "https://bsw-vg.de/wp-content/uploads/2024/01/Schiedsordnung_BSW.pdf",
+          "type": "PDF"
+        },
+        {
+          "title": "Wahlordnung",
+          "description": "Wahlordnung der Bundespartei (Datei liegt bei bsw-vg.de).",
+          "file": "https://bsw-vg.de/wp-content/uploads/2024/01/Wahlordnung.pdf",
+          "type": "PDF"
+        }
+      ]
     }
   ]
 }
