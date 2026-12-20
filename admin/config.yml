@@ -60,6 +60,30 @@ collections:
         hint: Jede Zeile = ein Absatz. **fett**, *kursiv*, [Linktext](https://…), '- ' Aufzählung, '### ' Zwischenüberschrift, '> ' Zitat.
         label: Text
         name: text
+    - label: Startseite – Block „Neu hier?“
+      name: neu_hier
+      widget: object
+      required: false
+      fields:
+      - label: Überschrift
+        name: ueberschrift
+        widget: string
+      - label: Einleitung
+        name: einleitung
+        widget: string
+        required: false
+      - label: Fragen und Antworten
+        name: fragen
+        widget: list
+        summary: '{{fields.frage}}'
+        fields:
+        - label: Frage
+          name: frage
+          widget: string
+        - widget: text
+          label: Antwort
+          name: antwort
+          hint: '[Linktext](https://…) für Links. Absätze durch Leerzeile trennen.'
     - widget: text
       required: false
       hint: Jede Zeile = ein Absatz. **fett**, *kursiv*, [Linktext](https://…), '- ' Aufzählung, '### ' Zwischenüberschrift, '> ' Zitat.
