@@ -14,18 +14,31 @@
   // ---------------------------------------------------------------------------
   // Seitenmenü – Reihenfolge hier ändern, gilt dann für alle Seiten
   // ---------------------------------------------------------------------------
+  // Ein Eintrag mit "children" ist ein aufklappbarer Bereich mit Untermenü,
+  // ein Eintrag mit "path" ist ein direkter Link. "id" muss dem Namen in
+  // KV.init('…') der jeweiligen Seite entsprechen. Social Media steht im Fuß.
   var MENU = [
-    { id: 'kreisverband', label: 'Kreisverband Wiesbaden', path: '/Kreisverband_Wiesbaden/' },
-    { id: 'aktuelles', label: 'Aktuelles', path: '/Aktuelles/' },
-    { id: 'presse', label: 'Presse', path: '/Presse/' },
-    { id: 'program', label: 'Programm', path: '/Program/' },
-    { id: 'fraktion', label: 'Fraktion', path: '/Fraktion/' },
-    { id: 'vorstand', label: 'Menschen', path: '/Vorstand/' },
+    { label: 'Aktuelles', children: [
+      { id: 'aktuelles', label: 'Nachrichten', path: '/Aktuelles/' },
+      { id: 'presse', label: 'Presse', path: '/Presse/' },
+      { id: 'downloads', label: 'Downloadbereich', path: '/Downloadbereich/' }
+    ] },
+    { label: 'Unsere Themen', children: [
+      { id: 'program', label: 'Programm', path: '/Program/' },
+      { id: 'antraege', label: 'Anträge der Fraktion', path: '/Fraktion/#antraege' }
+    ] },
+    { label: 'Der Kreisverband', children: [
+      { id: 'kreisverband', label: 'Über uns', path: '/Kreisverband_Wiesbaden/' },
+      { id: 'vorstand', label: 'Menschen und Vorstand', path: '/Vorstand/' }
+    ] },
+    { label: 'Vor Ort', children: [
+      { id: 'fraktion', label: 'Fraktion im Rathaus', path: '/Fraktion/' }
+    ] },
     { id: 'termine', label: 'Termine', path: '/Termine/' },
-    { id: 'social', label: 'Social Media', path: '/Social_Media/' },
-    { id: 'downloads', label: 'Downloadbereich', path: '/Downloadbereich/' },
-    { id: 'mitreden', label: 'Mitreden', path: '/Mitreden/' },
-    { id: 'kontakt', label: 'Kontakt', path: '/Kontakt/' }
+    { label: 'Mitmachen', children: [
+      { id: 'mitreden', label: 'Mitreden und mitgestalten', path: '/Mitreden/' },
+      { id: 'kontakt', label: 'Kontakt', path: '/Kontakt/' }
+    ] }
   ];
 
   // ---------------------------------------------------------------------------
@@ -127,9 +140,46 @@
   function buildMenu(activeId) {
     var ul = el('kv-menu');
     if (!ul) return;
-    ul.innerHTML = MENU.map(function (m) {
-      return '<li' + (m.id === activeId ? ' class="active"' : '') + '><a href="' + m.path + '" class="noUnderline">' + esc(m.label) + '</a></li>';
+    function link(m) {
+      return '<li' + (m.id === activeId ? ' class="active"' : '') + '><a href="' + m.path + '" class="noUnderline"' +
+        (m.id === activeId ? ' aria-current="page"' : '') + '>' + esc(m.label) + '</a></li>';
+    }
+    ul.innerHTML = MENU.map(function (m, i) {
+      if (!m.children) return link(m);
+      var has = m.children.some(function (c) { return c.id === activeId; });
+      return '<li class="kv-grp' + (has ? ' active kv-grp-open' : '') + '">' +
+        '<button type="button" class="kv-grp-btn" aria-expanded="' + (has ? 'true' : 'false') + '" aria-controls="kv-sub-' + i + '">' +
+        '<span>' + esc(m.label) + '</span><span class="kv-caret" aria-hidden="true">▾</span></button>' +
+        '<ul class="kv-sub" id="kv-sub-' + i + '">' + m.children.map(link).join('') + '</ul></li>';
     }).join('');
+    Array.prototype.forEach.call(ul.querySelectorAll('.kv-grp-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var li = btn.parentNode;
+        var open = li.classList.toggle('kv-grp-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  }
+
+  // Fußbereich: Kontaktdaten aus Kontakt/kontakt.json (eine Quelle für alle Seiten)
+  function footerContact(page) {
+    if (page === 'kontakt') return;
+    var foot = document.querySelector('footer');
+    if (!foot || document.getElementById('kv-fuss-kontakt')) return;
+    load('/Kontakt/kontakt.json').then(function (data) {
+      var list = items(data);
+      if (!list.length) return;
+      var box = document.createElement('div');
+      box.id = 'kv-fuss-kontakt';
+      box.innerHTML = '<div class="container padding"><h2>Kontakt</h2><div class="kv-fk-grid">' +
+        list.map(function (k) {
+          var mail = k.email ? '<a href="mailto:' + esc(k.email) + '">' + esc(k.email) + '</a>' : '';
+          var tel = k.phone ? '<a href="tel:' + esc(String(k.phone).replace(/[^\d+]/g, '')) + '">' + esc(k.phone) + '</a>' : '';
+          return '<div class="kv-fk-item"><b>' + esc(k.role) + '</b><br>' + esc(k.name) +
+            (mail ? '<br>' + mail : '') + (tel ? '<br>' + tel : '') + '</div>';
+        }).join('') + '</div><p><a href="/Kontakt/">Alle Kontaktmöglichkeiten</a></p></div>';
+      foot.parentNode.insertBefore(box, foot);
+    }).catch(function (e) { console.warn('Kontakt im Fuß nicht geladen', e); });
   }
 
   // ---------------------------------------------------------------------------
@@ -152,12 +202,32 @@
         var html = '';
         if (s.titel) html += '<h2 class="kv-hero">' + esc(s.titel) + '</h2>';
         html += md(s.text);
+        html += '<div class="kv-einstiege">' +
+          '<a class="kv-einstieg" href="/Aktuelles/"><b>Aktuelles</b><span>Nachrichten und Pressemitteilungen</span></a>' +
+          '<a class="kv-einstieg" href="/Termine/"><b>Termine</b><span>Veranstaltungen und Sitzungen</span></a>' +
+          '<a class="kv-einstieg" href="/Mitreden/"><b>Mitmachen</b><span>Anliegen schicken, Unterstützer werden</span></a></div>';
         if (Array.isArray(data.leitlinien) && data.leitlinien.length) {
           html += '<div class="kv-tiles">' + data.leitlinien.map(function (l) {
             return '<div class="kv-tile"><h3>' + esc(l.titel) + '</h3>' + md(l.text) + '</div>';
           }).join('') + '</div>';
         }
         setHtml('kv-start', html);
+        // „Neu hier?“ – kurze Antworten für den Einstieg (Inhalt: kreisverband.json, Feld neu_hier)
+        var nh = data.neu_hier;
+        if (nh && Array.isArray(nh.fragen) && nh.fragen.length && !el('kv-neu-hier')) {
+          var host = el('news-container');
+          var wrap = host && host.closest('.kv-text');
+          if (wrap) {
+            var sec = document.createElement('section');
+            sec.className = 'kv-section kv-nh';
+            sec.id = 'kv-neu-hier';
+            sec.innerHTML = '<h2>' + esc(nh.ueberschrift || 'Neu hier?') + '</h2>' + md(nh.einleitung) +
+              nh.fragen.map(function (f) {
+                return '<details><summary>' + esc(f.frage) + '</summary>' + md(f.antwort) + '</details>';
+              }).join('');
+            wrap.appendChild(sec);
+          }
+        }
       }).catch(function (e) { console.error(e); });
 
       var news = load('/Aktuelles/aktuelles.json').then(function (data) {
@@ -235,8 +305,9 @@
           document.head.appendChild(st);
         }
         setHtml('fraktion-container', (list.length ? personCards(list) : '') + md(data.arbeit) +
-          (antr ? md('### ' + (data.antraege_titel || 'Unsere Anträge')) + '<div class="download-list">' + antr + '</div>' : '') +
+          (antr ? md('### ' + (data.antraege_titel || 'Unsere Anträge')).replace('<h3>', '<h3 id="antraege">') + '<div class="download-list">' + antr + '</div>' : '') +
           md(data.kontakt));
+        if (location.hash === '#antraege' && el('antraege')) el('antraege').scrollIntoView();
       }).catch(function (e) { showError('fraktion-container', e); });
     },
 
@@ -607,6 +678,23 @@
     '.kv-feed-list a{color:#661d4d;font-weight:600;text-decoration:none}.kv-feed-list a:hover{text-decoration:underline}' +
     '.kv-feed-note{font-size:.85em;color:#777}' +
     '.kv-feed-hinweis{background:#f3f3f3;border:1px solid #d5d5d5;border-left:5px solid #666;padding:.8em 1em;margin:0 0 1em 0;font-size:.95em;color:#333;line-height:1.5}' +
+    '.pageMenu .kv-grp-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:20px 0 10px;margin:0;background:none;border:0;' +
+    'font:inherit;font-size:18px;font-weight:bold;color:#A0A0A0;text-align:left;cursor:pointer;transition:color .1s ease-in-out}' +
+    '.pageMenu .kv-grp-btn:hover,.pageMenu .kv-grp.active .kv-grp-btn{color:#000}' +
+    '.pageMenu .kv-caret{font-size:.8em;transition:transform .15s ease}.pageMenu .kv-grp-open .kv-caret{transform:rotate(180deg)}' +
+    '.pageMenu .kv-sub{list-style:none;margin:0 0 .6em 0;padding:0 0 0 .9em;display:none}.pageMenu .kv-grp-open .kv-sub{display:block}' +
+    '.pageMenu .kv-sub li{border-bottom:0}.pageMenu .kv-sub li a{padding:.45em 0;font-size:16px;font-weight:600}' +
+    '.pageMenu .kv-sub li.active a{color:#661d4d}' +
+    '.pageMenu .kv-grp-btn:focus-visible,.pageMenu a:focus-visible{outline:2px solid #661d4d;outline-offset:2px}' +
+    '#kv-fuss-kontakt{background:#EDF2F4;padding:40px 0 30px}#kv-fuss-kontakt h2{margin:0 0 .6em}' +
+    '.kv-fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-bottom:1em}' +
+    '.kv-fk-item{line-height:1.5;overflow-wrap:anywhere}#kv-fuss-kontakt a{color:#661d4d;font-weight:600}' +
+    '.kv-einstiege{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:1.5em 0}' +
+    '.kv-einstieg{display:block;background:#661d4d;color:#fff!important;border-radius:4px;padding:1.1em 1.2em;text-decoration:none!important;transition:background-color .2s}' +
+    '.kv-einstieg:hover{background:#4a1437}.kv-einstieg b{display:block;font-size:1.15em;margin-bottom:.2em}.kv-einstieg span{font-size:.92em;opacity:.92}' +
+    '.kv-nh details{border-bottom:1px solid #eee;padding:.8em 0}.kv-nh summary{cursor:pointer;font-weight:bold;color:#661d4d;font-size:1.05em}' +
+    '.kv-nh details p{margin:.7em 0 0}' +
+    '#antraege{scroll-margin-top:90px}' +
     '@media (max-width:600px){.kv-thumb{width:100%;flex-basis:auto;height:220px;margin:0 0 15px 0}}';
 
   // Favicon (BSW-"B" wie beim Landesverband Hessen), Dateien liegen lokal in /assets/icons/
@@ -634,6 +722,7 @@
       a.setAttribute('href', '/Impressum/');
     });
     spendenLinks();
+    footerContact(page);
     if (RENDER[page]) RENDER[page]();
   }
 
