@@ -154,11 +154,15 @@ collections:
       name: eintraege
       widget: list
       summary: '{{fields.name}} – {{fields.role}}'
+      hint: Jede Person steht NUR hier. Die Fraktionsseite verweist über die Kennung auf diese Einträge.
       fields:
+      - label: Kennung (kleingeschrieben, ohne Leerzeichen; nach dem Anlegen nicht mehr ändern)
+        name: id
+        widget: string
       - label: Name
         name: name
         widget: string
-      - label: Funktion
+      - label: Funktionen
         name: role
         widget: string
       - label: Foto (quadratisch)
@@ -190,32 +194,54 @@ collections:
       widget: text
       required: false
       hint: 'Jede Zeile = ein Absatz. Formatierung: **fett**, *kursiv*, [Linktext](https://…), Zeile mit ''- '' = Aufzählung, ''### '' = Zwischenüberschrift, ''> '' = Zitat.'
-    - label: Mandatsträger
+    - label: Mandatsträger (Personen werden unter „Menschen“ gepflegt)
       name: eintraege
       widget: list
-      summary: '{{fields.name}}'
+      summary: '{{fields.person}} – {{fields.role}}'
       fields:
-      - label: Name
-        name: name
+      - label: Kennung der Person (wie unter „Menschen“, z. B. wilhelmy)
+        name: person
         widget: string
-      - label: Funktion
+      - label: Funktion in der Fraktion
         name: role
         widget: string
-      - label: Foto (quadratisch)
-        name: foto
-        widget: image
-        required: false
-        hint: Nur mit schriftlicher Einwilligung der Person.
-      - widget: text
-        required: false
-        hint: Jede Zeile = ein Absatz. **fett**, *kursiv*, [Linktext](https://…), '- ' Aufzählung, '### ' Zwischenüberschrift, '> ' Zitat.
-        label: Kurzprofil
-        name: bio
     - widget: text
       required: false
       hint: Jede Zeile = ein Absatz. **fett**, *kursiv*, [Linktext](https://…), '- ' Aufzählung, '### ' Zwischenüberschrift, '> ' Zitat.
-      label: Arbeitsweise, Initiativen, Kontakt
+      label: Arbeitsweise und Initiativen
       name: arbeit
+    - label: Überschrift der Anträge
+      name: antraege_titel
+      widget: string
+      required: false
+    - label: Anträge und Anfragen
+      name: antraege
+      widget: list
+      add_to_top: true
+      summary: '{{fields.title}}'
+      fields:
+      - label: Titel
+        name: title
+        widget: string
+      - label: Beschreibung
+        name: description
+        widget: text
+        required: false
+      - label: Datei (PDF)
+        name: file
+        widget: file
+      - label: Vorschaubild (optional)
+        name: vorschau
+        widget: image
+        required: false
+      - label: Dateityp (z. B. PDF)
+        name: type
+        widget: string
+        required: false
+      - label: Größe (z. B. 2,5 MB)
+        name: size
+        widget: string
+        required: false
   - name: program
     label: Programm
     file: Program/program.json
@@ -504,6 +530,14 @@ collections:
         hint: Funktionsadresse, keine private Adresse.
       - label: Telefon
         name: phone
+        widget: string
+        required: false
+      - label: Anschrift (optional)
+        name: anschrift
+        widget: string
+        required: false
+      - label: Bereich (nur „fraktion“ für den Eintrag der Rathausfraktion)
+        name: bereich
         widget: string
         required: false
     - widget: text
