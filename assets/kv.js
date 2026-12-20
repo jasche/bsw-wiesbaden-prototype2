@@ -433,9 +433,16 @@
     },
 
     mitreden: function () {
-      return load('mitreden.json').then(function (data) {
+      // Ist der Spendenbereich ausgeschaltet, entfällt auch die Karte, die darauf verweist
+      var spenden = load('/Kreisverband_Wiesbaden/kreisverband.json').then(function (d) {
+        return !!(d && d.spenden && d.spenden.anzeigen === false);
+      }).catch(function () { return false; });
+      return Promise.all([load('mitreden.json'), spenden]).then(function (res) {
+        var data = res[0], spendenAus = res[1];
         header(data);
-        var cards = items(data).map(function (m) {
+        var cards = items(data).filter(function (m) {
+          return !(spendenAus && /spenden-section/.test(m.link || ''));
+        }).map(function (m) {
           return '<div><h3>' + esc(m.title) + '</h3>' + md(m.text) +
             (m.link ? '<a href="' + esc(safeUrl(m.link)) + '" class="btn-bsw">' + esc(m.action || 'Mehr') + '</a>' : '') + '</div>';
         }).join('');
