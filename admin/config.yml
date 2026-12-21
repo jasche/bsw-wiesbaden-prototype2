@@ -436,6 +436,25 @@ collections:
         widget: boolean
         default: false
         hint: Erst nach Freigabe durch den Vorstand einschalten. Ausgeschaltet bleibt die Mitteilung im CMS, ist aber auf der Website unsichtbar.
+      - label: Art (z. B. Pressemitteilung, Offener Brief, Artikel)
+        name: art
+        widget: string
+        required: false
+      - label: Kurzfassung für die Übersicht (mit Link auf das PDF)
+        name: zusammenfassung
+        widget: text
+        required: false
+        hint: Wenn ausgefüllt, erscheint die Mitteilung als Vorschau mit Bild und kurzem Text. [Linktext](/Pfad/zur/datei.pdf) für Links.
+      - label: Vorschaubild (erste Seite des PDF, optional)
+        name: vorschau
+        widget: image
+        required: false
+        media_folder: /Presse/pm
+        public_folder: /Presse/pm
+      - label: Zeile unter dem Text (z. B. Pressemitteilung · 7. Dezember 2026)
+        name: meta
+        widget: string
+        required: false
       - label: Datum (z. B. 25. Juni 2026)
         name: datum
         widget: string
@@ -450,9 +469,10 @@ collections:
         name: kernpunkte
         widget: text
         required: false
-      - label: Text
+      - label: Text (nur bei ausführlicher Darstellung)
         name: text
         widget: text
+        required: false
         hint: Jede Zeile = ein Absatz. Zitat als eigene Zeile mit '> ' beginnen. **fett**, *kursiv*, [Linktext](https://…).
       - label: PDF der Pressemitteilung (optional)
         name: pdf
@@ -465,6 +485,76 @@ collections:
       name: pressekontakt
       widget: text
       required: false
+  - name: artikel
+    label: Artikel und Meinungen
+    file: Artikel/artikel.json
+    format: json
+    fields:
+    - label: Überschrift
+      name: ueberschrift
+      widget: string
+      required: false
+    - label: Einleitung
+      name: einleitung
+      widget: text
+      required: false
+    - label: Beiträge (neueste oben)
+      name: eintraege
+      widget: list
+      add_to_top: true
+      summary: '{{fields.datum}} – {{fields.titel}}'
+      hint: Die Beiträge erscheinen in dieser Reihenfolge.
+      fields:
+      - label: Veröffentlicht
+        name: veroeffentlicht
+        widget: boolean
+        default: false
+        hint: Erst nach Freigabe durch den Vorstand einschalten. Ausgeschaltet bleibt die Mitteilung im CMS, ist aber auf der Website unsichtbar.
+      - label: Art (z. B. Pressemitteilung, Offener Brief, Artikel)
+        name: art
+        widget: string
+        required: false
+      - label: Kurzfassung für die Übersicht (mit Link auf das PDF)
+        name: zusammenfassung
+        widget: text
+        required: false
+        hint: Wenn ausgefüllt, erscheint die Mitteilung als Vorschau mit Bild und kurzem Text. [Linktext](/Pfad/zur/datei.pdf) für Links.
+      - label: Vorschaubild (erste Seite des PDF, optional)
+        name: vorschau
+        widget: image
+        required: false
+        media_folder: /Artikel
+        public_folder: /Artikel
+      - label: Zeile unter dem Text (z. B. Pressemitteilung · 7. Dezember 2026)
+        name: meta
+        widget: string
+        required: false
+      - label: Datum (z. B. 25. Juni 2026)
+        name: datum
+        widget: string
+      - label: Titel
+        name: titel
+        widget: string
+      - label: Untertitel
+        name: untertitel
+        widget: string
+        required: false
+      - label: Kernpunkte (Aufzählung mit '- ')
+        name: kernpunkte
+        widget: text
+        required: false
+      - label: Text (nur bei ausführlicher Darstellung)
+        name: text
+        widget: text
+        required: false
+        hint: Jede Zeile = ein Absatz. Zitat als eigene Zeile mit '> ' beginnen. **fett**, *kursiv*, [Linktext](https://…).
+      - label: PDF des Beitrags (optional)
+        name: pdf
+        widget: file
+        required: false
+        media_folder: /Artikel
+        public_folder: /Artikel
+        hint: Dateiname JJMMTT_Kurztitel.pdf.
   - name: social
     label: Social Media
     file: Social_Media/social_media.json
@@ -596,5 +686,9 @@ collections:
           required: false
         - label: Größe (z. B. 2,5 MB)
           name: size
+          widget: string
+          required: false
+        - label: Knopf-Beschriftung (nur bei Links ins Internet, z. B. Video ansehen)
+          name: knopf
           widget: string
           required: false
