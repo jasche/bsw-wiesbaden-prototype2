@@ -18,18 +18,18 @@
   // ein Eintrag mit "path" ist ein direkter Link. "id" muss dem Namen in
   // KV.init('…') der jeweiligen Seite entsprechen. Social Media steht im Fuß.
   var MENU = [
+    { label: 'Der Kreisverband', children: [
+      { id: 'kreisverband', label: 'Über uns', path: '/Kreisverband_Wiesbaden/' },
+      { id: 'vorstand', label: 'Menschen und Vorstand', path: '/Vorstand/' }
+    ] },
     { label: 'Aktuelles', children: [
       { id: 'aktuelles', label: 'Nachrichten', path: '/Aktuelles/' },
-      { id: 'presse', label: 'Presse', path: '/Presse/' },
-      { id: 'downloads', label: 'Downloadbereich', path: '/Downloadbereich/' }
+      { id: 'presse', label: 'Pressemitteilungen', path: '/Presse/' },
+      { id: 'artikel', label: 'Artikel und Meinungen', path: '/Artikel/' }
     ] },
     { label: 'Unsere Themen', children: [
       { id: 'program', label: 'Programm', path: '/Program/' },
       { id: 'antraege', label: 'Anträge der Fraktion', path: '/Fraktion/#antraege' }
-    ] },
-    { label: 'Der Kreisverband', children: [
-      { id: 'kreisverband', label: 'Über uns', path: '/Kreisverband_Wiesbaden/' },
-      { id: 'vorstand', label: 'Menschen und Vorstand', path: '/Vorstand/' }
     ] },
     { label: 'Vor Ort', children: [
       { id: 'fraktion', label: 'Fraktion im Rathaus', path: '/Fraktion/' }
@@ -37,6 +37,8 @@
     { id: 'termine', label: 'Termine', path: '/Termine/' },
     { label: 'Mitmachen', children: [
       { id: 'mitreden', label: 'Mitreden und mitgestalten', path: '/Mitreden/' },
+      { id: 'downloads', label: 'Downloadbereich', path: '/Downloadbereich/' },
+      { id: 'social', label: 'Social Media', path: '/Social_Media/' },
       { id: 'kontakt', label: 'Kontakt', path: '/Kontakt/' }
     ] }
   ];
@@ -161,25 +163,13 @@
     });
   }
 
-  // Fußbereich: Kontaktdaten aus Kontakt/kontakt.json (eine Quelle für alle Seiten)
-  function footerContact(page) {
-    if (page === 'kontakt') return;
-    var foot = document.querySelector('footer');
-    if (!foot || document.getElementById('kv-fuss-kontakt')) return;
-    load('/Kontakt/kontakt.json').then(function (data) {
-      var list = items(data);
-      if (!list.length) return;
-      var box = document.createElement('div');
-      box.id = 'kv-fuss-kontakt';
-      box.innerHTML = '<div class="container padding"><h2>Kontakt</h2><div class="kv-fk-grid">' +
-        list.map(function (k) {
-          var mail = k.email ? '<a href="mailto:' + esc(k.email) + '">' + esc(k.email) + '</a>' : '';
-          var tel = k.phone ? '<a href="tel:' + esc(String(k.phone).replace(/[^\d+]/g, '')) + '">' + esc(k.phone) + '</a>' : '';
-          return '<div class="kv-fk-item"><b>' + esc(k.role) + '</b><br>' + esc(k.name) +
-            (k.anschrift ? '<br>' + esc(k.anschrift) : '') + (mail ? '<br>' + mail : '') + (tel ? '<br>' + tel : '') + '</div>';
-        }).join('') + '</div><p><a href="/Kontakt/">Alle Kontaktmöglichkeiten</a></p></div>';
-      foot.parentNode.insertBefore(box, foot);
-    }).catch(function (e) { console.warn('Kontakt im Fuß nicht geladen', e); });
+  // Fußbereich: „Kontakt“ als letzter Punkt hinter „Datenschutz“
+  function footerKontaktLink() {
+    var ul = document.querySelector('footer .footerMenu ul.menu');
+    if (!ul || ul.querySelector('a[href="/Kontakt/"]')) return;
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="/Kontakt/">Kontakt</a>';
+    ul.appendChild(li);
   }
 
   // ---------------------------------------------------------------------------
@@ -193,6 +183,50 @@
         '<p style="margin-bottom:0.8em;"><b>' + esc(p.role) + '</b></p>' +
         md(p.bio) + '</div>';
     }).join('');
+  }
+
+  // Liste im Pressemitteilungs-Format (Vorschaubild, Titel, Zusammenfassung); für Presse und Artikel
+  function pmPage(file, containerId, emptyText) {
+      return load(file).then(function (data) {
+        header(data);
+        // Nur freigegebene Mitteilungen zeigen (Feld "veroeffentlicht" im CMS)
+        var list = items(data).filter(function (p) { return p.veroeffentlicht !== false; });
+        if (!document.getElementById('kv-presse-style')) {
+          var pst = document.createElement('style');
+          pst.id = 'kv-presse-style';
+          pst.textContent = '.kv-pmlist{display:flex;flex-direction:column;gap:15px;margin-top:20px}' +
+            '.kv-pmrow{display:flex;align-items:center;gap:20px;padding:20px;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px;transition:box-shadow .2s ease}' +
+            '.kv-pmrow:hover{box-shadow:0 4px 8px rgba(0,0,0,.05)}' +
+            '.kv-pmthumb{flex:0 0 120px;width:120px;aspect-ratio:3/4;display:block;overflow:hidden;border-radius:4px;background:#f3eef1;border:1px solid #e5dbe1;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}' +
+            '.kv-pmthumb:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}' +
+            '.kv-pmthumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}' +
+            '.kv-pmrow-info{flex:1}' +
+            '.kv-pmrow-title{font-size:1.1em;font-weight:bold;color:#333;margin-bottom:6px;line-height:1.35}' +
+            '.kv-pmrow-desc{font-size:.92em;color:#555;line-height:1.5;margin-bottom:8px}' +
+            '.kv-pmrow-desc p{margin:0}' +
+            '.kv-pmrow-desc a{color:#661d4d;font-weight:600;text-decoration:underline}' +
+            '.kv-pmrow-meta{font-size:.8em;color:#999;text-transform:uppercase;font-weight:bold}' +
+            '@media (max-width:700px){.kv-pmrow{flex-direction:column;align-items:flex-start}.kv-pmthumb{flex-basis:auto;width:100%;max-width:200px}}';
+          document.head.appendChild(pst);
+        }
+        setHtml(containerId, list.length
+          ? '<div class="kv-pmlist">' + list.map(function (p, i) {
+              if (!p.zusammenfassung) return pmItem(p, i === 0);
+              var pdf = esc(safeUrl(p.pdf));
+              var text = md(p.zusammenfassung).replace(/<a href="(\/[^"]*\.pdf)"/g, '<a href="$1" target="_blank" rel="noopener"');
+              var bild = p.vorschau ? '<img src="' + esc(safeUrl(p.vorschau)) + '" alt="" loading="lazy">' : '';
+              return '<div class="kv-pmrow" id="' + pmSlug(p) + '">' +
+                '<a class="kv-pmthumb" href="' + pdf + '" target="_blank" rel="noopener" aria-label="' + esc(p.titel + ' (PDF öffnen)') + '">' + bild + '</a>' +
+                '<div class="kv-pmrow-info"><div class="kv-pmrow-title">' + esc(p.titel) + '</div>' +
+                '<div class="kv-pmrow-desc">' + text + '</div>' +
+                '<div class="kv-pmrow-meta">' + esc(p.meta || p.datum) + '</div></div></div>';
+            }).join('') + '</div>'
+          : emptyNote(emptyText));
+        setHtml('kv-presse-kontakt', md(data.pressekontakt || ''));
+        // Direktlink auf eine ältere Mitteilung: aufklappen und hinscrollen
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) { if (target.tagName === 'DETAILS') target.open = true; target.scrollIntoView(); }
+      }).catch(function (e) { showError(containerId, e); });
   }
 
   // ---------------------------------------------------------------------------
@@ -494,48 +528,9 @@
       }).catch(function (e) { console.warn('Feed nicht geladen', e); });
     },
 
-    presse: function () {
-      return load('presse.json').then(function (data) {
-        header(data);
-        // Nur freigegebene Mitteilungen zeigen (Feld "veroeffentlicht" im CMS)
-        var list = items(data).filter(function (p) { return p.veroeffentlicht !== false; });
-        if (!document.getElementById('kv-presse-style')) {
-          var pst = document.createElement('style');
-          pst.id = 'kv-presse-style';
-          pst.textContent = '.kv-pmlist{display:flex;flex-direction:column;gap:15px;margin-top:20px}' +
-            '.kv-pmrow{display:flex;align-items:center;gap:20px;padding:20px;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px;transition:box-shadow .2s ease}' +
-            '.kv-pmrow:hover{box-shadow:0 4px 8px rgba(0,0,0,.05)}' +
-            '.kv-pmthumb{flex:0 0 120px;width:120px;aspect-ratio:3/4;display:block;overflow:hidden;border-radius:4px;background:#f3eef1;border:1px solid #e5dbe1;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}' +
-            '.kv-pmthumb:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}' +
-            '.kv-pmthumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}' +
-            '.kv-pmrow-info{flex:1}' +
-            '.kv-pmrow-title{font-size:1.1em;font-weight:bold;color:#333;margin-bottom:6px;line-height:1.35}' +
-            '.kv-pmrow-desc{font-size:.92em;color:#555;line-height:1.5;margin-bottom:8px}' +
-            '.kv-pmrow-desc p{margin:0}' +
-            '.kv-pmrow-desc a{color:#661d4d;font-weight:600;text-decoration:underline}' +
-            '.kv-pmrow-meta{font-size:.8em;color:#999;text-transform:uppercase;font-weight:bold}' +
-            '@media (max-width:700px){.kv-pmrow{flex-direction:column;align-items:flex-start}.kv-pmthumb{flex-basis:auto;width:100%;max-width:200px}}';
-          document.head.appendChild(pst);
-        }
-        setHtml('presse-container', list.length
-          ? '<div class="kv-pmlist">' + list.map(function (p, i) {
-              if (!p.zusammenfassung) return pmItem(p, i === 0);
-              var pdf = esc(safeUrl(p.pdf));
-              var text = md(p.zusammenfassung).replace(/<a href="(\/[^"]*\.pdf)"/g, '<a href="$1" target="_blank" rel="noopener"');
-              var bild = p.vorschau ? '<img src="' + esc(safeUrl(p.vorschau)) + '" alt="" loading="lazy">' : '';
-              return '<div class="kv-pmrow" id="' + pmSlug(p) + '">' +
-                '<a class="kv-pmthumb" href="' + pdf + '" target="_blank" rel="noopener" aria-label="' + esc(p.titel + ' (PDF öffnen)') + '">' + bild + '</a>' +
-                '<div class="kv-pmrow-info"><div class="kv-pmrow-title">' + esc(p.titel) + '</div>' +
-                '<div class="kv-pmrow-desc">' + text + '</div>' +
-                '<div class="kv-pmrow-meta">' + esc(p.meta || p.datum) + '</div></div></div>';
-            }).join('') + '</div>'
-          : emptyNote('Aktuelle Pressemitteilungen folgen in Kürze.'));
-        setHtml('kv-presse-kontakt', md(data.pressekontakt));
-        // Direktlink auf eine ältere Mitteilung: aufklappen und hinscrollen
-        var target = location.hash && document.getElementById(location.hash.slice(1));
-        if (target) { if (target.tagName === 'DETAILS') target.open = true; target.scrollIntoView(); }
-      }).catch(function (e) { showError('presse-container', e); });
-    },
+    presse: function () { return pmPage('presse.json', 'presse-container', 'Aktuelle Pressemitteilungen folgen in Kürze.'); },
+
+    artikel: function () { return pmPage('artikel.json', 'artikel-container', 'Artikel und Meinungsbeiträge folgen in Kürze.'); },
 
     social: function () {
       return load('social_media.json').then(function (data) {
@@ -783,9 +778,6 @@
     '.pageMenu .kv-sub li{border-bottom:0}.pageMenu .kv-sub li a{padding:.45em 0;font-size:16px;font-weight:600}' +
     '.pageMenu .kv-sub li.active a{color:#661d4d}' +
     '.pageMenu .kv-grp-btn:focus-visible,.pageMenu a:focus-visible{outline:2px solid #661d4d;outline-offset:2px}' +
-    '#kv-fuss-kontakt{background:#EDF2F4;padding:40px 0 30px}#kv-fuss-kontakt h2{margin:0 0 .6em}' +
-    '.kv-fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-bottom:1em}' +
-    '.kv-fk-item{line-height:1.5;overflow-wrap:anywhere}#kv-fuss-kontakt a{color:#661d4d;font-weight:600}' +
     '.kv-einstiege{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:1.5em 0}' +
     '.kv-einstieg{display:block;background:#661d4d;color:#fff!important;border-radius:4px;padding:1.1em 1.2em;text-decoration:none!important;transition:background-color .2s}' +
     '.kv-einstieg:hover{background:#4a1437}.kv-einstieg b{display:block;font-size:1.15em;margin-bottom:.2em}.kv-einstieg span{font-size:.92em;opacity:.92}' +
@@ -795,7 +787,6 @@
     '.kv-termin{box-sizing:border-box;max-width:100%}' +
     '#content h2,#content h3,#content p,#content li,#content summary{overflow-wrap:anywhere;hyphens:auto}h1{overflow-wrap:break-word;hyphens:auto}.col.stretch{min-width:0}' +
     '.pageMenu .kv-grp-btn,.pageMenu a{-webkit-tap-highlight-color:transparent}' +
-    '#kv-fuss-kontakt a{display:inline-block;padding:.4em 0}' +
     '.kv-nh summary{padding:.55em 0}.kv-news-toggle{padding:.7em 0}.kv-flyer span{padding:.3em 0}' +
     '.kv-mini{display:flex;align-items:center;gap:20px;margin:0 0 1.5rem 0;padding:1em 1.2em;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px}' +
     '.kv-mini h3{margin:0 0 .2em}.kv-mini p{margin:0 0 .4em}.kv-foto-mini{float:none;margin:0;flex:0 0 96px;width:96px;height:96px}' +
@@ -828,7 +819,7 @@
       a.setAttribute('href', '/Impressum/');
     });
     spendenLinks();
-    footerContact(page);
+    footerKontaktLink();
     if (RENDER[page]) RENDER[page]();
   }
 
@@ -860,7 +851,9 @@
         '<div class="download-title">' + esc(d.title) + '</div>' +
         '<div class="download-desc">' + esc(d.description) + '</div>' +
         (meta ? '<div class="download-meta">' + meta + '</div>' : '') + '</div>' +
-        '<div class="download-action"><a href="' + esc(safeUrl(d.file)) + '" target="_blank" class="btn-download" download>Herunterladen</a></div></div>';
+        '<div class="download-action">' + (/^https?:\/\//i.test(d.file || '')
+          ? '<a href="' + esc(safeUrl(d.file)) + '" target="_blank" rel="noopener" class="btn-download">' + esc(d.knopf || 'Ansehen') + ' <span aria-hidden="true">↗</span></a>'
+          : '<a href="' + esc(safeUrl(d.file)) + '" target="_blank" class="btn-download" download>Herunterladen</a>') + '</div></div>';
     }
     function listHtml(list) {
       return '<div class="download-list">' + list.map(itemHtml).join('') + '</div>';
