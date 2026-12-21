@@ -1,0 +1,25 @@
+{
+  "ueberschrift": "Artikel und Meinungen",
+  "einleitung": "Hier finden Sie Artikel, Meinungsbeiträge und offene Briefe aus dem BSW-Kreisverband Wiesbaden. Die Beiträge geben die Sicht der jeweiligen Autorinnen und Autoren wieder. Die Originale stehen als PDF zum Ansehen und Herunterladen bereit. Pressemitteilungen finden Sie unter [Pressemitteilungen](/Presse/).",
+  "eintraege": [
+    {
+      "datum": "18. Dezember 2026",
+      "art": "Artikel",
+      "titel": "Im Westen nichts Neues: Vom mittelalterlichen Kreuzzug zum modernen Opferkult",
+      "zusammenfassung": "Artikel von Eugen Appelhans, Kreisvorsitzender des BSW Wiesbaden: „Überall dort, wo westliche Geopolitik auf Widerstand trifft, wird der Konflikt nicht mehr als politischer Interessengegensatz begriffen, der durch Diplomatie gelöst werden muss, sondern als ein metaphysischer Kampf zwischen Gut und Böse überhöht.“ Ein Vergleich von den Kreuzzügen mit heutiger Aufrüstung, Wehrpflichtplänen und Politik, die auf Diplomatie verzichtet. Den [Artikel im Wortlaut](/Downloadbereich/Appelhans_Im_Westen_nichts_Neues.pdf) finden Sie als PDF (3 Seiten).",
+      "pdf": "/Downloadbereich/Appelhans_Im_Westen_nichts_Neues.pdf",
+      "vorschau": "/Downloadbereich/vorschau/appelhans-im-westen-nichts-neues.jpg",
+      "meta": "Artikel · Eugen Appelhans · 18. Dezember 2026",
+      "veroeffentlicht": true
+    },
+    {
+      "datum": "6. Dezember 2026",
+      "art": "Offener Brief",
+      "titel": "Offener ärztlicher Brief: Schutz medizinischer Hilfe, zivile Gesundheitsversorgung und Frieden",
+      "zusammenfassung": "Kreisvorsitzender und Arzt Eugen Appelhans wendet sich an alle im Gesundheitswesen Tätigen. Er fordert Schutz für medizinisches Personal, den Erhalt der zivilen Gesundheitsversorgung und eine Politik des Friedens. Den [offenen Brief im Wortlaut](/Presse/pm/261206_Offener_Brief_Aerzte.pdf) finden Sie als PDF. Zur zugehörigen [Online-Petition auf openpetition.de ↗](https://www.openpetition.de/petition/online/freiheit-fuer-die-ukrainische-aerztin-valentina-molodaya-schutz-fuer-unser-medizinisches-personal).",
+      "pdf": "/Presse/pm/261206_Offener_Brief_Aerzte.pdf",
+      "vorschau": "/Presse/pm/vorschau-261206_Offener_Brief_Aerzte.jpg",
+      "meta": "Offener Brief · 6. Dezember 2026"
+    }
+  ]
+}
