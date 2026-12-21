@@ -3,8 +3,8 @@
   "einleitung": "Schreiben Sie uns gern. Wir antworten in der Regel innerhalb weniger Tage.",
   "eintraege": [
     {
-      "name": "Eugen Appelhans",
-      "role": "Kreisvorsitzender",
+      "name": "BSW Kreisverband Wiesbaden",
+      "role": "Allgemeine Anfragen",
       "email": "bsw.wiesbaden.kv@gmail.com",
       "phone": ""
     },
@@ -21,12 +21,6 @@
       "phone": "0611 313303",
       "bereich": "fraktion",
       "anschrift": "Rathaus, Schlossplatz 6, 65183 Wiesbaden"
-    },
-    {
-      "name": "BSW Kreisverband Wiesbaden",
-      "role": "Allgemeine Anfragen",
-      "email": "bsw.wiesbaden.kv@gmail.com",
-      "phone": ""
     }
   ],
   "hinweis": "Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Mehr dazu in unserer [Datenschutzerklärung](/Datenschutz/)."
