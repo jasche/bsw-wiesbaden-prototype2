@@ -792,6 +792,11 @@
     '.kv-nh details{border-bottom:1px solid #eee;padding:.8em 0}.kv-nh summary{cursor:pointer;font-weight:bold;color:#661d4d;font-size:1.05em}' +
     '.kv-nh details p{margin:.7em 0 0}' +
     '#antraege,.kv-person{scroll-margin-top:90px}' +
+    '.kv-termin{box-sizing:border-box;max-width:100%}' +
+    '#content h2,#content h3,#content p,#content li,#content summary{overflow-wrap:anywhere;hyphens:auto}h1{overflow-wrap:break-word;hyphens:auto}.col.stretch{min-width:0}' +
+    '.pageMenu .kv-grp-btn,.pageMenu a{-webkit-tap-highlight-color:transparent}' +
+    '#kv-fuss-kontakt a{display:inline-block;padding:.4em 0}' +
+    '.kv-nh summary{padding:.55em 0}.kv-news-toggle{padding:.7em 0}.kv-flyer span{padding:.3em 0}' +
     '.kv-mini{display:flex;align-items:center;gap:20px;margin:0 0 1.5rem 0;padding:1em 1.2em;background:#fcfcfc;border:1px solid #eee;border-left:4px solid #661d4d;border-radius:4px}' +
     '.kv-mini h3{margin:0 0 .2em}.kv-mini p{margin:0 0 .4em}.kv-foto-mini{float:none;margin:0;flex:0 0 96px;width:96px;height:96px}' +
     '.kv-cal{background:none;border:1px solid #661d4d;color:#661d4d;border-radius:4px;padding:.45em .9em;font:inherit;font-size:.9em;font-weight:600;cursor:pointer;margin-top:.4em}' +
