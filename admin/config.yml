@@ -602,9 +602,9 @@ collections:
         widget: string
     - widget: text
       required: false
-      hint: Jede Zeile = ein Absatz. **fett**, *kursiv*, [Linktext](https://…), '- ' Aufzählung, '### ' Zwischenüberschrift, '> ' Zitat.
-      label: Netiquette
-      name: netiquette
+      hint: Grau hinterlegte Box unter den Kanälen. **fett**, [Linktext](https://…).
+      label: Hinweis zu externen Links
+      name: hinweis_extern
   - name: kontakt
     label: Kontakt
     file: Kontakt/kontakt.json
