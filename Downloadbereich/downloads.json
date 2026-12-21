@@ -3,19 +3,6 @@
   "einleitung": "",
   "kategorien": [
     {
-      "titel": "Artikel",
-      "eintraege": [
-        {
-          "title": "Im Westen nichts Neues: Vom mittelalterlichen Kreuzzug zum modernen Opferkult",
-          "description": "Artikel von Eugen Appelhans, Kreisvorsitzender des BSW Wiesbaden (18.12.2026): „Überall dort, wo westliche Geopolitik auf Widerstand trifft, wird der Konflikt nicht mehr als politischer Interessengegensatz begriffen, der durch Diplomatie gelöst werden muss, sondern als ein metaphysischer Kampf zwischen Gut und Böse überhöht.“ Ein Vergleich von den Kreuzzügen mit heutiger Aufrüstung, Wehrpflichtplänen und Politik, die auf Diplomatie verzichtet.",
-          "file": "Appelhans_Im_Westen_nichts_Neues.pdf",
-          "vorschau": "/Downloadbereich/vorschau/appelhans-im-westen-nichts-neues.jpg",
-          "type": "PDF (3 Seiten)",
-          "size": "0,4 MB"
-        }
-      ]
-    },
-    {
       "titel": "Plakate",
       "eintraege": [
         {
@@ -48,41 +35,20 @@
       "titel": "Videos und Songs",
       "eintraege": [
         {
+          "title": "Wir sind nicht Berlin / Мы — не Берлин",
+          "description": "Ein Friedenslied von DobermannCloe: Regierungen sprechen nicht automatisch für jeden einzelnen Menschen eines Landes – verbinden statt spalten. Die dargestellte Figur und das Vorschaubild sind KI-generiert. Öffnet YouTube in einem neuen Fenster.",
+          "file": "https://www.youtube.com/watch?v=KSi1HGCpGNk",
+          "vorschau": "/Social_Media/social-video-avatar-song.jpg",
+          "type": "Video auf YouTube",
+          "knopf": "Video ansehen"
+        },
+        {
           "title": "Video: Aufruf zur Friedenskundgebung",
           "description": "Videobotschaft des BSW Wiesbaden zur Mobilisierung für den 4. Dezember 2026.",
           "file": "Song.mp4",
           "vorschau": "/Downloadbereich/vorschau/Song.jpg",
           "type": "MP4 (Video)",
           "size": "3,2 MB"
-        }
-      ]
-    },
-    {
-      "titel": "Satzung und Ordnungen",
-      "eintraege": [
-        {
-          "title": "Bundessatzung des BSW",
-          "description": "Satzung der Bundespartei (Datei liegt bei bsw-vg.de).",
-          "file": "https://bsw-vg.de/wp-content/uploads/2026/12/261127_BSW_Bundessatzung.pdf",
-          "type": "PDF"
-        },
-        {
-          "title": "Finanzordnung",
-          "description": "Finanzordnung der Bundespartei (Datei liegt bei bsw-vg.de).",
-          "file": "https://bsw-vg.de/wp-content/uploads/2024/01/Finanzordnung_BSW.pdf",
-          "type": "PDF"
-        },
-        {
-          "title": "Schiedsordnung",
-          "description": "Schiedsordnung der Bundespartei (Datei liegt bei bsw-vg.de).",
-          "file": "https://bsw-vg.de/wp-content/uploads/2024/01/Schiedsordnung_BSW.pdf",
-          "type": "PDF"
-        },
-        {
-          "title": "Wahlordnung",
-          "description": "Wahlordnung der Bundespartei (Datei liegt bei bsw-vg.de).",
-          "file": "https://bsw-vg.de/wp-content/uploads/2024/01/Wahlordnung.pdf",
-          "type": "PDF"
         }
       ]
     }
