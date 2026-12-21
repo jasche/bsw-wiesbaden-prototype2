@@ -163,10 +163,12 @@
     });
   }
 
-  // Fußbereich: „Kontakt“ als letzter Punkt hinter „Datenschutz“
+  // Fußbereich: „Social Media“ entfällt (steht unter Mitmachen); „Kontakt“ als letzter Punkt hinter „Datenschutz“
   function footerKontaktLink() {
     var ul = document.querySelector('footer .footerMenu ul.menu');
-    if (!ul || ul.querySelector('a[href="/Kontakt/"]')) return;
+    if (!ul) return;
+    Array.prototype.forEach.call(ul.querySelectorAll('a[href="/Social_Media/"]'), function (a) { a.parentNode.parentNode.removeChild(a.parentNode); });
+    if (ul.querySelector('a[href="/Kontakt/"]')) return;
     var li = document.createElement('li');
     li.innerHTML = '<a href="/Kontakt/">Kontakt</a>';
     ul.appendChild(li);
@@ -200,6 +202,8 @@
             '.kv-pmthumb{flex:0 0 120px;width:120px;aspect-ratio:3/4;display:block;overflow:hidden;border-radius:4px;background:#f3eef1;border:1px solid #e5dbe1;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}' +
             '.kv-pmthumb:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}' +
             '.kv-pmthumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}' +
+            '.kv-pmthumb-video{position:relative}.kv-pmthumb-video:after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;' +
+            'background:rgba(102,29,77,.85) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27white%27 d=%27M8 5v14l11-7z%27/%3E%3C/svg%3E") center/20px no-repeat}' +
             '.kv-pmrow-info{flex:1}' +
             '.kv-pmrow-title{font-size:1.1em;font-weight:bold;color:#333;margin-bottom:6px;line-height:1.35}' +
             '.kv-pmrow-desc{font-size:.92em;color:#555;line-height:1.5;margin-bottom:8px}' +
@@ -212,15 +216,15 @@
         setHtml(containerId, list.length
           ? '<div class="kv-pmlist">' + list.map(function (p, i) {
               if (!p.zusammenfassung) return pmItem(p, i === 0);
-              var pdf = esc(safeUrl(p.pdf));
+              var pdf = esc(safeUrl(p.pdf || p.ziel));
               var text = md(p.zusammenfassung).replace(/<a href="(\/[^"]*\.pdf)"/g, '<a href="$1" target="_blank" rel="noopener"');
               var bild = p.vorschau ? '<img src="' + esc(safeUrl(p.vorschau)) + '" alt="" loading="lazy">' : '';
               return '<div class="kv-pmrow" id="' + pmSlug(p) + '">' +
-                '<a class="kv-pmthumb" href="' + pdf + '" target="_blank" rel="noopener" aria-label="' + esc(p.titel + ' (PDF öffnen)') + '">' + bild + '</a>' +
+                '<a class="kv-pmthumb' + (p.video ? ' kv-pmthumb-video' : '') + '" href="' + pdf + '" target="_blank" rel="noopener" aria-label="' + esc(p.titel + (p.video ? ' (Video öffnen, externe Seite)' : ' (PDF öffnen)')) + '">' + bild + '</a>' +
                 '<div class="kv-pmrow-info"><div class="kv-pmrow-title">' + esc(p.titel) + '</div>' +
                 '<div class="kv-pmrow-desc">' + text + '</div>' +
                 '<div class="kv-pmrow-meta">' + esc(p.meta || p.datum) + '</div></div></div>';
-            }).join('') + '</div>'
+            }).join('') + '</div>' + (data.hinweis_extern ? '<div class="kv-feed-hinweis" role="note" style="margin-top:20px">' + md(data.hinweis_extern) + '</div>' : '')
           : emptyNote(emptyText));
         setHtml('kv-presse-kontakt', md(data.pressekontakt || ''));
         // Direktlink auf eine ältere Mitteilung: aufklappen und hinscrollen
