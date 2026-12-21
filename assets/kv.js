@@ -580,22 +580,29 @@
           '<h3 ' + h3 + '>' + esc(data.kanaele_titel || 'Unsere Kanäle') + '</h3>' +
           '<div class="social-grid">' + kanaele + '</div>' +
           (videos ? '<h3 ' + h3 + '>' + esc(data.videos_titel || 'Videos') + '</h3>' +
-            (data.hinweis_extern ? '<div class="kv-feed-hinweis" role="note">' + md(data.hinweis_extern) + '</div>' : '') +
             '<div class="kv-videos">' + videos + '</div>' : '') +
-          '<div style="margin-top:2em;">' + md(data.netiquette) + '</div>');
+          (data.hinweis_extern ? '<div class="kv-feed-hinweis" role="note" style="margin-top:20px">' + md(data.hinweis_extern) + '</div>' : ''));
       }).catch(function (e) { showError('social-container', e); });
     },
 
     kontakt: function () {
       return load('kontakt.json').then(function (data) {
         header(data);
+        if (!document.getElementById('kv-kontakt-style')) {
+          var kst = document.createElement('style'); kst.id = 'kv-kontakt-style';
+          kst.textContent = '@supports (grid-template-rows: subgrid){.contact-grid{grid-auto-rows:auto}' +
+            '.contact-grid .contact-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}' +
+            '.contact-grid .kv-leer{margin:0;min-height:0}}';
+          document.head.appendChild(kst);
+        }
+        var leer = '<div class="kv-leer"></div>';
         setHtml('kontakt-container', '<div class="contact-grid">' + items(data).map(function (p) {
           var phone = p.phone ? '<div class="contact-detail"><span>📞</span> <a href="tel:' + esc(String(p.phone).replace(/\s/g, '')) + '">' + esc(p.phone) + '</a></div>' : '';
           var mail = !p.email ? '' : (/@/.test(p.email)
             ? '<div class="contact-detail"><span>✉️</span> <a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></div>'
             : '<div class="contact-detail"><span>✉️</span> ' + esc(p.email) + '</div>');
           return '<div class="contact-card"><div class="contact-role">' + esc(p.role) + '</div>' +
-            '<h3 class="contact-name">' + esc(p.name) + '</h3>' + (p.anschrift ? '<div class="contact-detail"><span>📍</span> ' + esc(p.anschrift) + '</div>' : '') + mail + phone + '</div>';
+            '<h3 class="contact-name">' + esc(p.name) + '</h3>' + (p.anschrift ? '<div class="contact-detail"><span>📍</span> ' + esc(p.anschrift) + '</div>' : leer) + (mail || leer) + (phone || leer) + '</div>';
         }).join('') + '</div>' + md(data.hinweis));
       }).catch(function (e) { showError('kontakt-container', e); });
     },
