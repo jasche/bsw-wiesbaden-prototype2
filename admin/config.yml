@@ -529,6 +529,15 @@ collections:
         name: meta
         widget: string
         required: false
+      - label: Internetadresse als Ziel der Vorschau (statt PDF, z. B. YouTube-Link)
+        name: ziel
+        widget: string
+        required: false
+      - label: Ist ein Video (zeigt Abspiel-Symbol auf dem Vorschaubild)
+        name: video
+        widget: boolean
+        default: false
+        required: false
       - label: Datum (z. B. 25. Juni 2026)
         name: datum
         widget: string
@@ -555,6 +564,10 @@ collections:
         media_folder: /Artikel
         public_folder: /Artikel
         hint: Dateiname JJMMTT_Kurztitel.pdf.
+    - label: Hinweis zu externen Links (grau hinterlegte Box unter den Beiträgen)
+      name: hinweis_extern
+      widget: text
+      required: false
   - name: social
     label: Social Media
     file: Social_Media/social_media.json
@@ -569,6 +582,10 @@ collections:
       widget: text
       required: false
       hint: 'Jede Zeile = ein Absatz. Formatierung: **fett**, *kursiv*, [Linktext](https://…), Zeile mit ''- '' = Aufzählung, ''### '' = Zwischenüberschrift, ''> '' = Zitat.'
+    - label: Überschrift über den Kanälen
+      name: kanaele_titel
+      widget: string
+      required: false
     - label: Kanäle
       name: eintraege
       widget: list
