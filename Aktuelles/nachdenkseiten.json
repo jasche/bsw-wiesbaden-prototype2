@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Ein Film gegen den Krieg – und die Kinos ducken sich weg",
+      "link": "https://www.nachdenkseiten.de/?p=160412",
+      "datum": "22. Dezember 2026",
+      "iso": "2026-12-22T08:00:17+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=160520",
+      "datum": "22. Dezember 2026",
+      "iso": "2026-12-22T06:55:06+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Leserbriefe zu „Soldaten im Kindergarten: MDR „berichtet“ vom „Zwergenhügel““",
       "link": "https://www.nachdenkseiten.de/?p=160420",
       "datum": "21. Dezember 2026",
@@ -56,20 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160433",
       "datum": "20. Dezember 2026",
       "iso": "2026-12-20T08:00:17+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Leserbriefe zu „Über Demokratie in China und Deutschland“",
-      "link": "https://www.nachdenkseiten.de/?p=160347",
-      "datum": "19. Dezember 2026",
-      "iso": "2026-12-19T11:00:39+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Alles unklar: Das Attentat vom Breitscheidplatz ist und bleibt auch zehn Jahre danach eine Blackbox",
-      "link": "https://www.nachdenkseiten.de/?p=160406",
-      "datum": "19. Dezember 2026",
-      "iso": "2026-12-19T09:00:23+00:00",
       "autor": "Redaktion"
     }
   ]
