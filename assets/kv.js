@@ -446,7 +446,10 @@
     termine: function () {
       return load('termine.json').then(function (data) {
         header(data);
-        var list = items(data);
+        // Neueste bzw. zukünftige Termine oben, älteste unten (nach Datum sortiert, bei gleichem Tag bleibt die Reihenfolge der Datei)
+        var list = items(data).map(function (t, i) { return { t: t, d: newsTime(t.datum), i: i }; })
+          .sort(function (a, b) { return (b.d - a.d) || (a.i - b.i); })
+          .map(function (x) { return x.t; });
         setHtml('termine-container', list.length ? (list.some(function (t) { return parseTermin(t); })
           ? '<button type="button" class="kv-cal kv-cal-alle" data-cal="alle">Alle Termine als Kalenderdatei (.ics)</button>' : '') +
           list.map(function (t, i) {
