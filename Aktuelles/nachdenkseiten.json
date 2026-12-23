@@ -3,6 +3,27 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Viel Glück und viel Segen – auf all‘ Ihren Wegen",
+      "link": "https://www.nachdenkseiten.de/?p=160488",
+      "datum": "23. Dezember 2026",
+      "iso": "2026-12-23T09:00:13+00:00",
+      "autor": "Albrecht Müller"
+    },
+    {
+      "titel": "[zensiert]Unsere Demokratie[zensiert]: Geheimdienst jagt Gänsefüßchen – Schlapphut:innen verstehen keinen Spaß",
+      "link": "https://www.nachdenkseiten.de/?p=160512",
+      "datum": "23. Dezember 2026",
+      "iso": "2026-12-23T08:00:26+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Hinweise des Tages",
+      "link": "https://www.nachdenkseiten.de/?p=160541",
+      "datum": "23. Dezember 2026",
+      "iso": "2026-12-23T07:36:19+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Leserbriefe zu „Das ist keine Außenpolitik mehr – das ist Kriegspolitik!“",
       "link": "https://www.nachdenkseiten.de/?p=160529",
       "datum": "22. Dezember 2026",
@@ -49,27 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160475",
       "datum": "21. Dezember 2026",
       "iso": "2026-12-21T10:04:04+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "G20-Gipfel – Viel Tamtam und wenig Ergebnisse",
-      "link": "https://www.nachdenkseiten.de/?p=160470",
-      "datum": "21. Dezember 2026",
-      "iso": "2026-12-21T09:00:05+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Die KI-Wette auf Pump: Wer zahlt, wenn die Versprechen ausfallen?",
-      "link": "https://www.nachdenkseiten.de/?p=160358",
-      "datum": "21. Dezember 2026",
-      "iso": "2026-12-21T08:00:36+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Hinweise des Tages",
-      "link": "https://www.nachdenkseiten.de/?p=160466",
-      "datum": "21. Dezember 2026",
-      "iso": "2026-12-21T07:26:28+00:00",
       "autor": "Redaktion"
     }
   ]
