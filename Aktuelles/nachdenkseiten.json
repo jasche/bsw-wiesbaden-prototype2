@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Frieden braucht Mut und Gestaltung. Ist eine Rückkehr zu friedenspolitischer Vernunft noch möglich?",
+      "link": "https://www.nachdenkseiten.de/?p=160479",
+      "datum": "27. Dezember 2026",
+      "iso": "2026-12-27T10:00:57+00:00",
+      "autor": "Redaktion"
+    },
+    {
+      "titel": "Belarus ist eine Reise wert!",
+      "link": "https://www.nachdenkseiten.de/?p=160248",
+      "datum": "27. Dezember 2026",
+      "iso": "2026-12-27T09:00:25+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Fetter als Weihnachtsgänse: Die Philippinen sind Weltmeister in puncto politischer Dynastien",
       "link": "https://www.nachdenkseiten.de/?p=160261",
       "datum": "26. Dezember 2026",
@@ -57,20 +71,6 @@
       "datum": "23. Dezember 2026",
       "iso": "2026-12-23T09:00:13+00:00",
       "autor": "Albrecht Müller"
-    },
-    {
-      "titel": "[zensiert]Unsere Demokratie[zensiert]: Geheimdienst jagt Gänsefüßchen – Schlapphut:innen verstehen keinen Spaß",
-      "link": "https://www.nachdenkseiten.de/?p=160512",
-      "datum": "23. Dezember 2026",
-      "iso": "2026-12-23T08:00:26+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Hinweise des Tages",
-      "link": "https://www.nachdenkseiten.de/?p=160541",
-      "datum": "23. Dezember 2026",
-      "iso": "2026-12-23T07:36:19+00:00",
-      "autor": "Redaktion"
     }
   ]
 }
