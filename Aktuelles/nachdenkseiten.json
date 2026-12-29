@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Wie rassistische Erfahrungen aus dem Westen auf den Osten kopiert werden",
+      "link": "https://www.nachdenkseiten.de/?p=160244",
+      "datum": "29. Dezember 2026",
+      "iso": "2026-12-29T09:00:53+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Koreanische Atombombenopfer: „Vergangenheitsbewältigung“ im Schildkrötentempo",
       "link": "https://www.nachdenkseiten.de/?p=160271",
       "datum": "28. Dezember 2026",
@@ -63,13 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160559",
       "datum": "23. Dezember 2026",
       "iso": "2026-12-23T14:11:51+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "EU-Sanktionen: Lego ist Luxus",
-      "link": "https://www.nachdenkseiten.de/?p=160545",
-      "datum": "23. Dezember 2026",
-      "iso": "2026-12-23T10:00:31+00:00",
       "autor": "Redaktion"
     }
   ]
