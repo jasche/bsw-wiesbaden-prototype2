@@ -3,6 +3,20 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "US-Angriff auf Kuba: Viele Reaktionen sind der Gipfel der Heuchelei",
+      "link": "https://www.nachdenkseiten.de/?p=160565",
+      "datum": "30. Dezember 2026",
+      "iso": "2026-12-30T13:02:06+00:00",
+      "autor": "Tobias Riegel"
+    },
+    {
+      "titel": "Koloniale (Zerr)Bilder oder „Menschliche Zoos“ und andere „Attraktionen“",
+      "link": "https://www.nachdenkseiten.de/?p=160338",
+      "datum": "30. Dezember 2026",
+      "iso": "2026-12-30T09:00:33+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "O-Töne: Rückblick auf 2026",
       "link": "https://www.nachdenkseiten.de/?p=160526",
       "datum": "29. Dezember 2026",
@@ -56,20 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160209",
       "datum": "25. Dezember 2026",
       "iso": "2026-12-25T09:00:58+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Als wir am Heiligen Abend ein unerwartetes Geschenk bekamen",
-      "link": "https://www.nachdenkseiten.de/?p=160252",
-      "datum": "24. Dezember 2026",
-      "iso": "2026-12-24T09:00:38+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Videohinweise am Mittwoch",
-      "link": "https://www.nachdenkseiten.de/?p=160551",
-      "datum": "23. Dezember 2026",
-      "iso": "2026-12-23T15:00:32+00:00",
       "autor": "Redaktion"
     }
   ]
