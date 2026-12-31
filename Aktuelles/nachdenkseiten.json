@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Stilblüten auf den NachDenkSeiten 2026",
+      "link": "https://www.nachdenkseiten.de/?p=160427",
+      "datum": "31. Dezember 2026",
+      "iso": "2026-12-31T09:00:10+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "US-Angriff auf Kuba: Viele Reaktionen sind der Gipfel der Heuchelei",
       "link": "https://www.nachdenkseiten.de/?p=160565",
       "datum": "30. Dezember 2026",
@@ -63,13 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160555",
       "datum": "26. Dezember 2026",
       "iso": "2026-12-26T08:00:22+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Der mahnende Weihnachtsmann",
-      "link": "https://www.nachdenkseiten.de/?p=160209",
-      "datum": "25. Dezember 2026",
-      "iso": "2026-12-25T09:00:58+00:00",
       "autor": "Redaktion"
     }
   ]
