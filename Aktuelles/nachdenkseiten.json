@@ -3,6 +3,13 @@
   "quelle_url": "https://www.nachdenkseiten.de",
   "eintraege": [
     {
+      "titel": "Ältere Menschen: verachtet und sogar unterdrückt",
+      "link": "https://www.nachdenkseiten.de/?p=160381",
+      "datum": "2. Januar 2027",
+      "iso": "2027-01-02T09:00:43+00:00",
+      "autor": "Redaktion"
+    },
+    {
       "titel": "Was die Stasi nicht konnte – Wie ein besetztes Land lernte, sich selbst zu überwachen",
       "link": "https://www.nachdenkseiten.de/?p=160327",
       "datum": "1. Januar 2027",
@@ -63,13 +70,6 @@
       "link": "https://www.nachdenkseiten.de/?p=160248",
       "datum": "27. Dezember 2026",
       "iso": "2026-12-27T09:00:25+00:00",
-      "autor": "Redaktion"
-    },
-    {
-      "titel": "Fetter als Weihnachtsgänse: Die Philippinen sind Weltmeister in puncto politischer Dynastien",
-      "link": "https://www.nachdenkseiten.de/?p=160261",
-      "datum": "26. Dezember 2026",
-      "iso": "2026-12-26T11:00:19+00:00",
       "autor": "Redaktion"
     }
   ]
